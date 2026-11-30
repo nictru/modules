@@ -1,56 +1,14 @@
 {
-    "test notebook - stub - [qmd:r]": {
+    "generic - qmd - python": {
         "content": [
             {
-                "0": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test.html:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "1": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "quarto_r.qmd:md5,a6a7392a32a4a2f5637fd8245b936031"
-                    ]
-                ],
-                "2": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "params.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "3": [
-                    
-                ],
-                "4": [
-                    
-                ],
-                "5": [
-                    "versions.yml:md5,d47b49ad83285888603cc4a26e0e3a10"
-                ],
-                "6": [
-                    [
-                        "QUARTO_NOTEBOOK",
-                        "quarto",
-                        "1.7.31"
-                    ]
-                ],
-                "7": [
-                    [
-                        "QUARTO_NOTEBOOK",
-                        "papermill",
-                        "2.6.0"
-                    ]
-                ],
                 "artifacts": [
-                    
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "artifact.txt:md5,8ddd8be4b179a529afa5f2ffae4b9858"
+                    ]
                 ],
                 "extensions": [
                     
@@ -60,7 +18,71 @@
                         {
                             "id": "test"
                         },
-                        "test.html:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "test.html"
+                    ]
+                ],
+                "notebook": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "quarto_python.qmd:md5,43ad1cd66b9d053ab8ab5c4f5da9dbf2"
+                    ]
+                ],
+                "params_yaml": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "params.yml:md5,a7529b439d67e4609ddcf8f72f099ba2"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,68fd39542815eb5537cdb4b234e2d30d"
+                ],
+                "versions_papermill": [
+                    [
+                        "QUARTO_NOTEBOOK",
+                        "papermill",
+                        "2.6.0"
+                    ]
+                ],
+                "versions_quarto": [
+                    [
+                        "QUARTO_NOTEBOOK",
+                        "quarto",
+                        "1.7.31"
+                    ]
+                ]
+            },
+            "<span id=\"cb7-2\"><a href=\"#cb7-2\" aria-hidden=\"true\" tabindex=\"-1\"></a>    <span class=\"bu\">print</span>(<span class=\"ss\">f&quot;Hello World </span><span class=\"sc\">{</span>i<span class=\"op\">+</span><span class=\"dv\">1</span><span class=\"sc\">}</span><span class=\"ss\">!&quot;</span>)</span></code><button title=\"Copy to Clipboard\" class=\"code-copy-button\"><i class=\"bi\"></i></button></pre></div>"
+        ],
+        "timestamp": "2026-11-30T15:20:46.920370177",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.0"
+        }
+    },
+    "generic - [ qmd, txt ] - r parameters": {
+        "content": [
+            {
+                "artifacts": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "artifact.txt:md5,b10a8db164e0754105b7a99be72e3fe5"
+                    ]
+                ],
+                "extensions": [
+                    
+                ],
+                "html": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.html"
                     ]
                 ],
                 "notebook": [
@@ -75,6 +97,65 @@
                     [
                         {
                             "id": "test"
+                        },
+                        "params.yml:md5,b1a0f86511c647f5bf63cae681ff89f3"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,ffbc211e9dcc1252c411bdd2f072b92e"
+                ],
+                "versions_papermill": [
+                    [
+                        "QUARTO_NOTEBOOK",
+                        "papermill",
+                        "2.6.0"
+                    ]
+                ],
+                "versions_quarto": [
+                    [
+                        "QUARTO_NOTEBOOK",
+                        "quarto",
+                        "1.7.31"
+                    ]
+                ]
+            },
+            "<h1>Print \u201cHello World\u201d <code>n</code> times</h1>"
+        ],
+        "timestamp": "2026-11-30T15:21:13.344751587",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.0"
+        }
+    },
+    "generic - qmd - r - stub": {
+        "content": [
+            {
+                "artifacts": [
+                    
+                ],
+                "extensions": [
+                    
+                ],
+                "html": [
+                    [
+                        {
+                            "id": "test notebook"
+                        },
+                        "test notebook.html:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "notebook": [
+                    [
+                        {
+                            "id": "test notebook"
+                        },
+                        "quarto_r.qmd:md5,a6a7392a32a4a2f5637fd8245b936031"
+                    ]
+                ],
+                "params_yaml": [
+                    [
+                        {
+                            "id": "test notebook"
                         },
                         "params.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
@@ -98,59 +179,50 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-12T18:29:51.897187",
+        "timestamp": "2026-11-30T15:22:42.604004201",
         "meta": {
-            "nf-test": "0.9.5",
-            "nextflow": "26.10.5"
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.0"
         }
     },
-    "test notebook - [qmd:r]": {
+    "generic - [ qmd, txt ] - python parameters": {
         "content": [
             {
-                "versions": [
-                    "versions.yml:md5,ffbc211e9dcc1252c411bdd2f072b92e"
-                ],
-                "versions_papermill": [
+                "artifacts": [
                     [
-                        "QUARTO_NOTEBOOK",
-                        "papermill",
-                        "2.6.0"
+                        {
+                            "id": "test"
+                        },
+                        "artifact.txt:md5,8ddd8be4b179a529afa5f2ffae4b9858"
                     ]
                 ],
-                "versions_quarto": [
+                "extensions": [
+                    
+                ],
+                "html": [
                     [
-                        "QUARTO_NOTEBOOK",
-                        "quarto",
-                        "1.7.31"
+                        {
+                            "id": "test"
+                        },
+                        "test.html"
                     ]
-                ]
-            },
-            [
-                [
-                    {
-                        "id": "test"
-                    },
-                    "artifact.txt:md5,b10a8db164e0754105b7a99be72e3fe5"
-                ]
-            ],
-            [
-                [
-                    {
-                        "id": "test"
-                    },
-                    "params.yml:md5,6d2ec3cf3e2f15958ab8ab440d651f8d"
-                ]
-            ]
-        ],
-        "timestamp": "2026-08-18T15:12:25.10271",
-        "meta": {
-            "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
-        }
-    },
-    "test notebook - parametrized - [qmd:python]": {
-        "content": [
-            {
+                ],
+                "notebook": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "quarto_python.qmd:md5,43ad1cd66b9d053ab8ab5c4f5da9dbf2"
+                    ]
+                ],
+                "params_yaml": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "params.yml:md5,b1a0f86511c647f5bf63cae681ff89f3"
+                    ]
+                ],
                 "versions": [
                     "versions.yml:md5,68fd39542815eb5537cdb4b234e2d30d"
                 ],
@@ -169,76 +241,52 @@
                     ]
                 ]
             },
-            [
-                [
-                    {
-                        "id": "test"
-                    },
-                    "artifact.txt:md5,8ddd8be4b179a529afa5f2ffae4b9858"
-                ]
-            ],
-            [
-                [
-                    {
-                        "id": "test"
-                    },
-                    "params.yml:md5,4fd353560b2c3366515af2cc4d49957d"
-                ]
-            ]
+            "<span id=\"cb7-2\"><a href=\"#cb7-2\" aria-hidden=\"true\" tabindex=\"-1\"></a>    <span class=\"bu\">print</span>(<span class=\"ss\">f&quot;Hello World </span><span class=\"sc\">{</span>i<span class=\"op\">+</span><span class=\"dv\">1</span><span class=\"sc\">}</span><span class=\"ss\">!&quot;</span>)</span></code><button title=\"Copy to Clipboard\" class=\"code-copy-button\"><i class=\"bi\"></i></button></pre></div>"
         ],
-        "timestamp": "2026-08-18T15:13:37.473159",
+        "timestamp": "2026-11-30T15:21:43.241497306",
         "meta": {
-            "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.0"
         }
     },
-    "test notebook - parametrized - [rmd]": {
+    "generic - [ ipynb, txt ] - jupyter parameters": {
         "content": [
             {
-                "versions": [
-                    "versions.yml:md5,ffbc211e9dcc1252c411bdd2f072b92e"
-                ],
-                "versions_papermill": [
+                "artifacts": [
                     [
-                        "QUARTO_NOTEBOOK",
-                        "papermill",
-                        "2.6.0"
+                        {
+                            "id": "test"
+                        },
+                        "artifact.txt:md5,8ddd8be4b179a529afa5f2ffae4b9858"
                     ]
                 ],
-                "versions_quarto": [
+                "extensions": [
+                    
+                ],
+                "html": [
                     [
-                        "QUARTO_NOTEBOOK",
-                        "quarto",
-                        "1.7.31"
+                        {
+                            "id": "test"
+                        },
+                        "test.html"
                     ]
-                ]
-            },
-            [
-                [
-                    {
-                        "id": "test"
-                    },
-                    "artifact.txt:md5,b10a8db164e0754105b7a99be72e3fe5"
-                ]
-            ],
-            [
-                [
-                    {
-                        "id": "test"
-                    },
-                    "params.yml:md5,4fd353560b2c3366515af2cc4d49957d"
-                ]
-            ]
-        ],
-        "timestamp": "2026-08-18T15:13:53.297883",
-        "meta": {
-            "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
-        }
-    },
-    "test notebook - parametrized - [ipynb]": {
-        "content": [
-            {
+                ],
+                "notebook": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "ipython_notebook.ipynb"
+                    ]
+                ],
+                "params_yaml": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "params.yml:md5,b1a0f86511c647f5bf63cae681ff89f3"
+                    ]
+                ],
                 "versions": [
                     "versions.yml:md5,68fd39542815eb5537cdb4b234e2d30d"
                 ],
@@ -257,76 +305,63 @@
                     ]
                 ]
             },
+            "<span id=\"cb7-2\"><a href=\"#cb7-2\" aria-hidden=\"true\" tabindex=\"-1\"></a>    <span class=\"bu\">print</span>(<span class=\"ss\">f\"Hello World </span><span class=\"sc\">{</span>i<span class=\"op\">+</span><span class=\"dv\">1</span><span class=\"sc\">}</span><span class=\"ss\">!\"</span>)</span></code><button title=\"Copy to Clipboard\" class=\"code-copy-button\"><i class=\"bi\"></i></button></pre></div>",
             [
-                [
-                    {
-                        "id": "test"
-                    },
-                    "artifact.txt:md5,8ddd8be4b179a529afa5f2ffae4b9858"
-                ]
-            ],
-            [
-                [
-                    {
-                        "id": "test"
-                    },
-                    "params.yml:md5,4fd353560b2c3366515af2cc4d49957d"
-                ]
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
             ]
         ],
-        "timestamp": "2026-08-18T15:14:10.605053",
+        "timestamp": "2026-11-30T15:30:10.781630442",
         "meta": {
-            "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.0"
         }
     },
-    "test notebook - [qmd:python]": {
+    "generic - qmd - r": {
         "content": [
             {
-                "versions": [
-                    "versions.yml:md5,68fd39542815eb5537cdb4b234e2d30d"
-                ],
-                "versions_papermill": [
+                "artifacts": [
                     [
-                        "QUARTO_NOTEBOOK",
-                        "papermill",
-                        "2.6.0"
+                        {
+                            "id": "test notebook"
+                        },
+                        "artifact.txt:md5,b10a8db164e0754105b7a99be72e3fe5"
                     ]
                 ],
-                "versions_quarto": [
+                "extensions": [
+                    
+                ],
+                "html": [
                     [
-                        "QUARTO_NOTEBOOK",
-                        "quarto",
-                        "1.7.31"
+                        {
+                            "id": "test notebook"
+                        },
+                        "test notebook.html"
                     ]
-                ]
-            },
-            [
-                [
-                    {
-                        "id": "test"
-                    },
-                    "artifact.txt:md5,8ddd8be4b179a529afa5f2ffae4b9858"
-                ]
-            ],
-            [
-                [
-                    {
-                        "id": "test"
-                    },
-                    "params.yml:md5,6d2ec3cf3e2f15958ab8ab440d651f8d"
-                ]
-            ]
-        ],
-        "timestamp": "2026-08-18T15:12:45.306028",
-        "meta": {
-            "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
-        }
-    },
-    "test notebook - parametrized - [qmd:r]": {
-        "content": [
-            {
+                ],
+                "notebook": [
+                    [
+                        {
+                            "id": "test notebook"
+                        },
+                        "quarto_r.qmd:md5,a6a7392a32a4a2f5637fd8245b936031"
+                    ]
+                ],
+                "params_yaml": [
+                    [
+                        {
+                            "id": "test notebook"
+                        },
+                        "params.yml:md5,825d7be67ceee7fa28572913de539f0c"
+                    ]
+                ],
                 "versions": [
                     "versions.yml:md5,ffbc211e9dcc1252c411bdd2f072b92e"
                 ],
@@ -345,27 +380,76 @@
                     ]
                 ]
             },
-            [
-                [
-                    {
-                        "id": "test"
-                    },
-                    "artifact.txt:md5,b10a8db164e0754105b7a99be72e3fe5"
-                ]
-            ],
-            [
-                [
-                    {
-                        "id": "test"
-                    },
-                    "params.yml:md5,4fd353560b2c3366515af2cc4d49957d"
-                ]
-            ]
+            "<h1>Print \u201cHello World\u201d <code>n</code> times</h1>"
         ],
-        "timestamp": "2026-08-18T15:13:18.571016",
+        "timestamp": "2026-11-30T15:20:17.495322384",
         "meta": {
-            "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.0"
+        }
+    },
+    "generic - [ rmd, txt ] - r parameters": {
+        "content": [
+            {
+                "artifacts": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "artifact.txt:md5,b10a8db164e0754105b7a99be72e3fe5"
+                    ]
+                ],
+                "extensions": [
+                    
+                ],
+                "html": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.html"
+                    ]
+                ],
+                "notebook": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "rmarkdown_notebook.Rmd:md5,d9b094378b156ac15e8118e8b9fe5c01"
+                    ]
+                ],
+                "params_yaml": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "params.yml:md5,b1a0f86511c647f5bf63cae681ff89f3"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,ffbc211e9dcc1252c411bdd2f072b92e"
+                ],
+                "versions_papermill": [
+                    [
+                        "QUARTO_NOTEBOOK",
+                        "papermill",
+                        "2.6.0"
+                    ]
+                ],
+                "versions_quarto": [
+                    [
+                        "QUARTO_NOTEBOOK",
+                        "quarto",
+                        "1.7.31"
+                    ]
+                ]
+            },
+            "<h2 class=\"anchored\" data-anchor-id=\"print-hello-world-n-times\">Print \u201cHello World\u201d <code>n</code> times:</h2>"
+        ],
+        "timestamp": "2026-11-30T15:22:08.226061367",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.0"
         }
     }
 }
