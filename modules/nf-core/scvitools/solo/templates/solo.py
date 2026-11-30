@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 
 import os
+from pathlib import Path
 
 os.environ["MPLCONFIGDIR"] = "./tmp"
 os.environ.setdefault("TORCHINDUCTOR_CACHE_DIR", os.path.join(os.getcwd(), "torch_cache"))
 
 import anndata as ad
+import pyarrow
 import scvi
 import torch
 import yaml
@@ -37,26 +39,29 @@ if batch_key:
 else:
     SCVI.setup_anndata(adata)
 
-model = SCVI(adata)
+scvi_model = SCVI(adata)
 
-train_model(model)
+train_model(scvi_model)
 
 adata.obs["doublet"] = False
 
 batches = adata.obs[batch_key].unique() if batch_key else [0]
 for batch in batches:
-    model = SOLO.from_scvi_model(model, restrict_to_batch=batch if len(batches) > 1 else None)
+    solo_model = SOLO.from_scvi_model(scvi_model, restrict_to_batch=batch if len(batches) > 1 else None)
 
-    train_model(model)
-    result = model.predict(False)
+    train_model(solo_model)
+    result = solo_model.predict(False)
 
     doublets = result[result == "doublet"].index.tolist()
     adata.obs.loc[doublets, "doublet"] = True
 
 
-df = adata.obs[["doublet"]]
+df = adata.obs[["doublet"]].copy()
 df.columns = ["${prefix}"]
-df.to_pickle("${prefix}.pkl")
+if df.index.hasnans or not df.index.is_unique or not all(isinstance(cell, str) for cell in df.index):
+    raise ValueError("Doublet predictions require unique, non-null string cell IDs")
+df.insert(0, "__index__", df.index)
+df.to_parquet(Path("${prefix}.parquet").resolve(), index=False, engine="pyarrow", compression="snappy")
 
 adata = adata[~adata.obs["doublet"]].copy()
 adata.obs.drop("doublet", axis=1, inplace=True)
@@ -64,13 +69,16 @@ adata.obs.drop("doublet", axis=1, inplace=True)
 del adata.uns["_scvi_manager_uuid"]
 del adata.uns["_scvi_uuid"]
 
-adata.write_h5ad("${prefix}.h5ad")
+adata.write_h5ad("${prefix}.h5ad", compression="gzip")
 
 # Versions
 
 versions = {
     "${task.process}": {
         "scvi": scvi.__version__,
+        "pyarrow": pyarrow.__version__,
+        "torch": str(torch.__version__),
+        "cuda": torch.version.cuda or "no CUDA available",
     }
 }
 
