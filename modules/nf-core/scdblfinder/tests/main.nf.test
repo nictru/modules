@@ -25,23 +25,22 @@ nextflow_process {
         then {
             assert process.success
             def predictions = path(process.out.predictions[0][1]).parquet
-            def calls = predictions.rowCount
             def predictionRows = predictions.rows
             def scoreTable = path(process.out.scores[0][1]).parquet
-            def scores = scoreTable.rowCount
+            def scoreRows = scoreTable.rows
+            def scoreColumn = scoreTable.columnNames.toList().indexOf('scDblFinder.score')
             def adata = anndata(process.out.h5ad[0][1])
             assertAll(
-                { assert predictions.columnNames.toList() == ['__index__', 'test_scdblfinder'] },
-                { assert predictions.schema == ['__index__': String, 'test_scdblfinder': Boolean] },
-                { assert predictionRows.collect { row -> row[0] }.toSet().size() == calls },
-                { assert scoreTable.rows.collect { row -> row[0] } == predictionRows.collect { row -> row[0] } },
+                { assert predictionRows.collect { row -> row[0] }.toSet().size() == predictionRows.size() },
+                { assert scoreRows.collect { row -> row[0] } == adata.obs.index.values },
                 { assert predictionRows.collect { row -> row[0] } == adata.obs.index.values },
-                { assert calls > 0 && calls == scores && calls == adata.n_obs },
-                { assert 'scDblFinder.class' in adata.obs.colnames && 'scDblFinder.score' in adata.obs.colnames },
+                { assert predictionRows.collect { row -> row[1] } == adata.obs.get('scDblFinder.class').data.collect { label -> label == 'doublet' } },
+                { assert scoreRows.collect { row -> row[scoreColumn] } == adata.obs.get('scDblFinder.score').data.toList() },
                 { assert snapshot(
                     sanitizeOutput(process.out, unstableKeys: ['h5ad', 'scores']),
-                    calls,
-                    scores
+                    predictions.schema.collectEntries { field, type -> [(field): type.simpleName] },
+                    scoreTable.schema.collectEntries { field, type -> [(field): type.simpleName] },
+                    adata.n_obs
                 ).match() }
             )
         }
@@ -66,23 +65,22 @@ nextflow_process {
         then {
             assert process.success
             def predictions = path(process.out.predictions[0][1]).parquet
-            def calls = predictions.rowCount
             def predictionRows = predictions.rows
             def scoreTable = path(process.out.scores[0][1]).parquet
-            def scores = scoreTable.rowCount
+            def scoreRows = scoreTable.rows
+            def scoreColumn = scoreTable.columnNames.toList().indexOf('scDblFinder.score')
             def adata = anndata(process.out.h5ad[0][1])
             assertAll(
-                { assert predictions.columnNames.toList() == ['__index__', 'test_scdblfinder'] },
-                { assert predictions.schema == ['__index__': String, 'test_scdblfinder': Boolean] },
-                { assert predictionRows.collect { row -> row[0] }.toSet().size() == calls },
-                { assert scoreTable.rows.collect { row -> row[0] } == predictionRows.collect { row -> row[0] } },
+                { assert predictionRows.collect { row -> row[0] }.toSet().size() == predictionRows.size() },
+                { assert scoreRows.collect { row -> row[0] } == adata.obs.index.values },
                 { assert predictionRows.collect { row -> row[0] } == adata.obs.index.values },
-                { assert calls > 0 && calls == scores && calls == adata.n_obs },
-                { assert 'scDblFinder.class' in adata.obs.colnames && 'scDblFinder.score' in adata.obs.colnames },
+                { assert predictionRows.collect { row -> row[1] } == adata.obs.get('scDblFinder.class').data.collect { label -> label == 'doublet' } },
+                { assert scoreRows.collect { row -> row[scoreColumn] } == adata.obs.get('scDblFinder.score').data.toList() },
                 { assert snapshot(
                     sanitizeOutput(process.out, unstableKeys: ['h5ad', 'scores']),
-                    calls,
-                    scores
+                    predictions.schema.collectEntries { field, type -> [(field): type.simpleName] },
+                    scoreTable.schema.collectEntries { field, type -> [(field): type.simpleName] },
+                    adata.n_obs
                 ).match() }
             )
         }
