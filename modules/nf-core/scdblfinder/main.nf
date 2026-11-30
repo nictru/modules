@@ -14,16 +14,16 @@ process SCDBLFINDER {
     tuple val(meta), path(h5ad)
 
     output:
-    tuple val(meta), path("${prefix}.h5ad"), emit: h5ad
+    tuple val(meta), path("${prefix}.h5ad")               , emit: h5ad
     tuple val(meta), path("${prefix}.predictions.parquet"), emit: predictions
-    tuple val(meta), path("${prefix}.scores.parquet"), emit: scores
-    path "versions.yml", emit: versions_scdblfinder, topic: versions
+    tuple val(meta), path("${prefix}.scores.parquet")     , emit: scores
+    path "versions.yml"                                   , emit: versions_scdblfinder, topic: versions
 
     when:
     task.ext.when == null || task.ext.when
 
     script:
-    args = task.ext.args ?: ''
+    args   = task.ext.args ?: ''
     prefix = task.ext.prefix ?: "${meta.id}_scdblfinder"
     if (prefix == '__index__') {
         error("Output prefix '__index__' is reserved for cell identifiers")
