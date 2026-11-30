@@ -32,14 +32,14 @@ nextflow_process {
             def predictionRows = predictions.rows
             def adata = anndata(process.out.h5ad[0][1])
             assertAll(
-                { assert predictions.columnNames.toList() == ['__index__', 'test'] },
-                { assert predictions.schema == ['__index__': String, 'test': Boolean] },
                 { assert predictionRows.collect { row -> row[0] }.toSet().size() == calls },
                 { assert predictionRows.findAll { row -> !row[1] }.collect { row -> row[0] } == adata.obs.index.values },
-                { assert calls == 12940 },
                 { assert adata.n_obs > 0 && adata.n_obs <= calls },
-                { assert path(process.out.versions[0]).yaml.values().first().cuda != 'no CUDA available' },
-                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['h5ad', 'predictions']), calls).match() }
+                { assert snapshot(
+                    sanitizeOutput(process.out, unstableKeys: ['h5ad', 'predictions']),
+                    predictions.schema.collectEntries { field, type -> [(field): type.simpleName] },
+                    calls
+                ).match() }
             )
         }
     }

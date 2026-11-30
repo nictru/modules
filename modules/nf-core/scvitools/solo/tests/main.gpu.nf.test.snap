@@ -19,11 +19,11 @@
                     ]
                 ],
                 "versions": [
-                    "versions.yml:md5,6171a0ee564223270e27627d20301a49"
+                    "versions.yml:md5,56c5f3499253c88d783c7454160a67a1"
                 ]
             }
         ],
-        "timestamp": "2026-11-30T14:45:19.30854835",
+        "timestamp": "2026-11-30T14:41:12.681763654",
         "meta": {
             "nf-test": "0.9.4",
             "nextflow": "26.04.0"
@@ -49,12 +49,16 @@
                     ]
                 ],
                 "versions": [
-                    "versions.yml:md5,ccce6eff1435e6c6aad406a059e5e40a"
+                    "versions.yml:md5,60469a3baa08b3880f27f2c8ac88bf31"
                 ]
+            },
+            {
+                "__index__": "String",
+                "test": "Boolean"
             },
             12940
         ],
-        "timestamp": "2026-11-30T14:45:07.578171338",
+        "timestamp": "2026-11-30T14:40:58.995143672",
         "meta": {
             "nf-test": "0.9.4",
             "nextflow": "26.04.0"

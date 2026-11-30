@@ -30,13 +30,10 @@ nextflow_process {
             def predictionRows = predictions.rows
             def adata = anndata(process.out.h5ad[0][1])
             assertAll(
-                { assert predictions.columnNames.toList() == ['__index__', 'test'] },
-                { assert predictions.schema == ['__index__': String, 'test': Boolean] },
                 { assert predictionRows.collect { row -> row[0] }.toSet().size() == calls },
                 { assert predictionRows.findAll { row -> !row[1] }.collect { row -> row[0] } == adata.obs.index.values },
-                { assert calls == 12940 },
                 { assert adata.n_obs > 0 && adata.n_obs <= calls },
-                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['h5ad', 'predictions']), calls).match() }
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['h5ad', 'predictions']), predictions.schema.collectEntries { field, type -> [(field): type.simpleName] }, calls).match() }
             )
         }
     }
@@ -60,13 +57,25 @@ nextflow_process {
             def predictions = path(process.out.predictions[0][1]).parquet
             def calls = predictions.rowCount
             def predictionRows = predictions.rows
+            def output = new File(process.out.h5ad[0][1].toString())
+            def fixture = anndata(new File(output.parentFile, 'pbmc1k.h5ad').toString())
+            def inputIds = fixture.obs.index.values.toList()
+            def inputBatches = fixture.obs.get('batch').data.toList()
+            def doubletIds = predictionRows.findAll { row -> row[1] }.collect { row -> row[0] }.toSet()
+            def classifiedBatches = inputIds.indices
+                .findAll { index -> inputIds[index] in doubletIds }
+                .collect { index -> inputBatches[index] }.toSet()
+            def obsIds = new io.jhdf.HdfFile(output).withCloseable { h5ad ->
+                def obs = h5ad.getByPath('/obs')
+                def index = obs.getChild(obs.getAttribute('_index').data.toString())
+                def values = index instanceof io.jhdf.api.Group ? index.getChild('values') : index
+                values.empty ? [] : values.data.toList()
+            }
             assertAll(
-                { assert predictions.columnNames.toList() == ['__index__', 'test'] },
-                { assert predictions.schema == ['__index__': String, 'test': Boolean] },
-                { assert predictionRows.collect { row -> row[0] }.toSet().size() == calls },
-                { assert calls == 1000 },
-                { assert path(process.out.h5ad[0][1]).size() > 0 },
-                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['h5ad', 'predictions']), calls).match() }
+                { assert predictionRows.collect { row -> row[0] } == inputIds },
+                { assert classifiedBatches == inputBatches.toSet() },
+                { assert predictionRows.findAll { row -> !row[1] }.collect { row -> row[0] } == obsIds },
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['h5ad', 'predictions']), predictions.schema.collectEntries { field, type -> [(field): type.simpleName] }, calls).match() }
             )
         }
     }
