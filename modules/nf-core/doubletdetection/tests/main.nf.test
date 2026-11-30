@@ -26,20 +26,20 @@ nextflow_process {
             def calls = predictions.rowCount
             def predictionRows = predictions.rows
             def scoreTable = path(process.out.scores[0][1]).parquet
-            def scores = scoreTable.rowCount
+            def scoreRows = scoreTable.rows
             def adata = anndata(process.out.h5ad[0][1])
+            def normaliseScore = { value -> value == null || Double.isNaN(value.doubleValue()) ? null : value.doubleValue() }
             assertAll(
-                { assert predictions.columnNames.toList() == ['__index__', 'test'] },
-                { assert predictions.schema == ['__index__': String, 'test': Boolean] },
                 { assert predictionRows.collect { row -> row[0] }.toSet().size() == calls },
-                { assert scoreTable.rows.collect { row -> row[0] } == predictionRows.collect { row -> row[0] } },
+                { assert scoreRows.collect { row -> row[0] } == adata.obs.index.values },
                 { assert predictionRows.collect { row -> row[0] } == adata.obs.index.values },
-                { assert calls > 0 && calls == scores && calls == adata.n_obs },
-                { assert 'doublet' in adata.obs.colnames && 'doublet_score' in adata.obs.colnames },
+                { assert predictionRows.collect { row -> row[1].toString() } == adata.obs.get('doublet').data.collect { value -> value.toString().toLowerCase() } },
+                { assert scoreRows.collect { row -> normaliseScore(row[1]) } == adata.obs.get('doublet_score').data.collect(normaliseScore) },
                 { assert snapshot(
                     sanitizeOutput(process.out, unstableKeys: ['h5ad', 'predictions', 'scores']),
-                    calls,
-                    scores
+                    predictions.schema.collectEntries { field, type -> [(field): type.simpleName] },
+                    scoreTable.schema.collectEntries { field, type -> [(field): type.simpleName] },
+                    adata.n_obs
                 ).match() }
             )
         }
