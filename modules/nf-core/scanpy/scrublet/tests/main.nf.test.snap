@@ -68,10 +68,22 @@
                     "versions.yml:md5,bd8fd3fd8ea4fdd62e82749a9c30969f"
                 ]
             },
+            {
+                "__index__": "String",
+                "test_scrublet": "Boolean"
+            },
+            {
+                "__index__": "String",
+                "scrublet_score": "Double"
+            },
             1000,
-            1000
+            [
+                "1",
+                "2",
+                "3"
+            ]
         ],
-        "timestamp": "2026-11-30T14:48:48.114785601",
+        "timestamp": "2026-11-30T15:20:18.279730105",
         "meta": {
             "nf-test": "0.9.4",
             "nextflow": "26.04.0"
@@ -108,10 +120,17 @@
                     "versions.yml:md5,bd8fd3fd8ea4fdd62e82749a9c30969f"
                 ]
             },
-            7373,
+            {
+                "__index__": "String",
+                "test_scrublet": "Boolean"
+            },
+            {
+                "__index__": "String",
+                "scrublet_score": "Double"
+            },
             7373
         ],
-        "timestamp": "2026-11-30T14:50:09.703090736",
+        "timestamp": "2026-11-30T15:21:35.942478122",
         "meta": {
             "nf-test": "0.9.4",
             "nextflow": "26.04.0"

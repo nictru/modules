@@ -30,21 +30,25 @@ nextflow_process {
             def calls = predictions.rowCount
             def predictionRows = predictions.rows
             def scoreTable = path(process.out.scores[0][1]).parquet
-            def scores = scoreTable.rowCount
+            def scoreRows = scoreTable.rows
             def adata = anndata(process.out.h5ad[0][1])
+            def singletIds = adata.obs.index.values.toList().toSet()
+            def batchKeys = new io.jhdf.HdfFile(new File(process.out.h5ad[0][1].toString())).withCloseable { h5ad ->
+                h5ad.getByPath('/uns/scrublet/batches').children.keySet().toList().sort()
+            }
             assertAll(
-                { assert predictions.columnNames.toList() == ['__index__', 'test_scrublet'] },
-                { assert predictions.schema == ['__index__': String, 'test_scrublet': Boolean] },
                 { assert predictionRows.collect { row -> row[0] }.toSet().size() == calls },
-                { assert scoreTable.rows.collect { row -> row[0] } == predictionRows.collect { row -> row[0] } },
+                { assert scoreRows.collect { row -> row[0] } == predictionRows.collect { row -> row[0] } },
                 { assert predictionRows.findAll { row -> !row[1] }.collect { row -> row[0] } == adata.obs.index.values },
-                { assert calls == 1000 && scores == calls },
+                { assert scoreRows.findAll { row -> row[0] in singletIds }.collect { row -> row[1] } == adata.obs.get('doublet_score').data.toList() },
                 { assert 'predicted_doublet' in adata.obs.colnames && adata.n_obs > 0 && adata.n_obs <= calls },
                 { assert adata.obs.get('predicted_doublet').data.every { call -> call == false || call.toString().equalsIgnoreCase('false') } },
                 { assert snapshot(
                     sanitizeOutput(process.out, unstableKeys: ['h5ad', 'predictions', 'scores']),
+                    predictions.schema.collectEntries { field, type -> [(field): type.simpleName] },
+                    scoreTable.schema.collectEntries { field, type -> [(field): type.simpleName] },
                     calls,
-                    scores
+                    batchKeys
                 ).match() }
             )
         }
@@ -71,21 +75,21 @@ nextflow_process {
             def calls = predictions.rowCount
             def predictionRows = predictions.rows
             def scoreTable = path(process.out.scores[0][1]).parquet
-            def scores = scoreTable.rowCount
+            def scoreRows = scoreTable.rows
             def adata = anndata(process.out.h5ad[0][1])
+            def singletIds = adata.obs.index.values.toList().toSet()
             assertAll(
-                { assert predictions.columnNames.toList() == ['__index__', 'test_scrublet'] },
-                { assert predictions.schema == ['__index__': String, 'test_scrublet': Boolean] },
                 { assert predictionRows.collect { row -> row[0] }.toSet().size() == calls },
-                { assert scoreTable.rows.collect { row -> row[0] } == predictionRows.collect { row -> row[0] } },
+                { assert scoreRows.collect { row -> row[0] } == predictionRows.collect { row -> row[0] } },
                 { assert predictionRows.findAll { row -> !row[1] }.collect { row -> row[0] } == adata.obs.index.values },
-                { assert calls == 7373 && scores == calls },
+                { assert scoreRows.findAll { row -> row[0] in singletIds }.collect { row -> row[1] } == adata.obs.get('doublet_score').data.toList() },
                 { assert 'predicted_doublet' in adata.obs.colnames && adata.n_obs > 0 && adata.n_obs <= calls },
                 { assert adata.obs.get('predicted_doublet').data.every { call -> call == false || call.toString().equalsIgnoreCase('false') } },
                 { assert snapshot(
                     sanitizeOutput(process.out, unstableKeys: ['h5ad', 'predictions', 'scores']),
-                    calls,
-                    scores
+                    predictions.schema.collectEntries { field, type -> [(field): type.simpleName] },
+                    scoreTable.schema.collectEntries { field, type -> [(field): type.simpleName] },
+                    calls
                 ).match() }
             )
         }
