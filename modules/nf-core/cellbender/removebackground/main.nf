@@ -19,22 +19,22 @@ process CELLBENDER_REMOVEBACKGROUND {
     tuple val(meta), path(h5ad)
 
     output:
-    tuple val(meta), path("${prefix}.h5"), emit: h5
-    tuple val(meta), path("${prefix}_filtered.h5"), emit: filtered_h5
-    tuple val(meta), path("${prefix}_posterior.h5"), emit: posterior_h5
+    tuple val(meta), path("${prefix}.h5")               , emit: h5
+    tuple val(meta), path("${prefix}_filtered.h5")      , emit: filtered_h5
+    tuple val(meta), path("${prefix}_posterior.h5")     , emit: posterior_h5
     tuple val(meta), path("${prefix}_cell_barcodes.csv"), emit: barcodes
-    tuple val(meta), path("${prefix}_metrics.csv"), emit: metrics
-    tuple val(meta), path("${prefix}_report.html"), emit: report, optional: true
-    tuple val(meta), path("${prefix}.pdf"), emit: pdf
-    tuple val(meta), path("${prefix}.log"), emit: log
-    tuple val(meta), path("ckpt.tar.gz"), emit: checkpoint
+    tuple val(meta), path("${prefix}_metrics.csv")      , emit: metrics
+    tuple val(meta), path("${prefix}_report.html")      , emit: report, optional: true
+    tuple val(meta), path("${prefix}.pdf")              , emit: pdf
+    tuple val(meta), path("${prefix}.log")              , emit: log
+    tuple val(meta), path("ckpt.tar.gz")                , emit: checkpoint
     // The Bioconda 0.4.0 build retains the 0.3.2 Python distribution metadata.
     tuple val("${task.process}"), val('cellbender'), eval('python3 -c \'from importlib.metadata import version; from pathlib import Path; import sys; print(next((record.stem.split("-")[1] for record in Path(sys.prefix, "conda-meta").glob("cellbender-*.json")), version("cellbender")))\''), emit: versions_cellbender, topic: versions
 
-    tuple val("${task.process}"), val('python'), eval('python3 -c \'import platform; print(platform.python_version())\''), emit: versions_python, topic: versions
-    tuple val("${task.process}"), val('pytorch'), eval('python3 -c \'from importlib.metadata import version; print(version("torch"))\''), emit: versions_pytorch, topic: versions
+    tuple val("${task.process}"), val('python'), eval('python3 -c \'import platform; print(platform.python_version())\'')                     , emit: versions_python   , topic: versions
+    tuple val("${task.process}"), val('pytorch'), eval('python3 -c \'from importlib.metadata import version; print(version("torch"))\'')      , emit: versions_pytorch  , topic: versions
     tuple val("${task.process}"), val('webcolors'), eval('python3 -c \'from importlib.metadata import version; print(version("webcolors"))\''), emit: versions_webcolors, topic: versions
-    tuple val("${task.process}"), val('cuda'), eval('python3 -c \'import torch; print(torch.version.cuda or "no CUDA available")\''), emit: versions_cuda, topic: versions
+    tuple val("${task.process}"), val('cuda'), eval('python3 -c \'import torch; print(torch.version.cuda or "no CUDA available")\'')          , emit: versions_cuda     , topic: versions
 
     when:
     task.ext.when == null || task.ext.when
@@ -44,7 +44,7 @@ process CELLBENDER_REMOVEBACKGROUND {
     if ("${prefix}.h5" == h5ad.name) {
         error("Output name matches an input file. Set task.ext.prefix to a different name.")
     }
-    args = task.ext.args ?: ""
+    args    = task.ext.args ?: ""
     use_gpu = task.accelerator ? "--cuda" : ""
     """
         TMPDIR=. cellbender remove-background \
