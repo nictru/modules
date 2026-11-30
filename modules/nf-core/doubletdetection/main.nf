@@ -14,10 +14,10 @@ process DOUBLETDETECTION {
     tuple val(meta), path(h5ad)
 
     output:
-    tuple val(meta), path("${prefix}.h5ad"), emit: h5ad
-    tuple val(meta), path("${prefix}.parquet"), emit: predictions
+    tuple val(meta), path("${prefix}.h5ad")          , emit: h5ad
+    tuple val(meta), path("${prefix}.parquet")       , emit: predictions
     tuple val(meta), path("${prefix}.scores.parquet"), emit: scores
-    path "versions.yml", emit: versions, topic: versions
+    path "versions.yml"                              , emit: versions, topic: versions
 
     when:
     task.ext.when == null || task.ext.when
