@@ -1,0 +1,63 @@
+{
+    "homo sapiens - h5ad - stub": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "predictions": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,6171a0ee564223270e27627d20301a49"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T14:45:19.30854835",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.0"
+        }
+    },
+    "homo sapiens - h5ad - unbatched": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.h5ad"
+                    ]
+                ],
+                "predictions": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.parquet"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,ccce6eff1435e6c6aad406a059e5e40a"
+                ]
+            },
+            12940
+        ],
+        "timestamp": "2026-11-30T14:45:07.578171338",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.0"
+        }
+    }
+}

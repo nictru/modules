@@ -21,8 +21,8 @@ process SCVITOOLS_SOLO {
     val max_epochs
 
     output:
-    tuple val(meta), path("*.h5ad"), emit: h5ad
-    tuple val(meta), path("*.parquet"), emit: predictions
+    tuple val(meta), path("${prefix}.h5ad"), emit: h5ad
+    tuple val(meta), path("${prefix}.parquet"), emit: predictions
     path "versions.yml", emit: versions, topic: versions
 
     when:
@@ -30,20 +30,35 @@ process SCVITOOLS_SOLO {
 
     script:
     prefix = task.ext.prefix ?: "${meta.id}"
+    if (prefix == '__index__') {
+        error("Output prefix '__index__' is reserved for cell identifiers")
+    }
+    if ("${prefix}.h5ad" == h5ad.name) {
+        error("Output name matches an input file. Set task.ext.prefix to a different name.")
+    }
     template('solo.py')
 
     stub:
     prefix = task.ext.prefix ?: "${meta.id}"
+    if (prefix == '__index__') {
+        error("Output prefix '__index__' is reserved for cell identifiers")
+    }
+    if ("${prefix}.h5ad" == h5ad.name) {
+        error("Output name matches an input file. Set task.ext.prefix to a different name.")
+    }
     """
     export MPLCONFIGDIR=./tmp
 
-    touch ${prefix}.h5ad
-    touch ${prefix}.parquet
+    touch "${prefix}.h5ad"
+    touch "${prefix}.parquet"
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
-        scvi: \$(python3 -c 'import scvi; print(scvi.__version__)')
-        pyarrow: \$(python3 -c 'import pyarrow; print(pyarrow.__version__)')
+        python: \$(python3 -c 'import platform; print(platform.python_version())')
+        scvi: \$(python3 -c 'from importlib.metadata import version; print(version("scvi-tools"))')
+        pyarrow: \$(python3 -c 'from importlib.metadata import version; print(version("pyarrow"))')
+        torch: \$(python3 -c 'import torch; print(torch.__version__)')
+        cuda: \$(python3 -c 'import torch; print(torch.version.cuda or "no CUDA available")')
     END_VERSIONS
     """
 }
