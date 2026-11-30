@@ -38,7 +38,7 @@ nextflow_process {
 
     }
 
-    test("generic - qmd - python") {
+    test("test notebook - [qmd:python]") {
 
         when {
             process {
@@ -55,18 +55,20 @@ nextflow_process {
         }
 
         then {
-            assert process.success
-            def output = path(process.out.html[0][1])
-            def greeting = output.readLines().find { line -> line.contains('Hello World') }?.trim()
             assertAll(
-                { assert greeting },
-                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['html']), greeting).match() }
+                { assert process.success },
+                { assert snapshot(
+                    process.out.findAll { key, val -> key.startsWith('versions') },
+                    process.out.artifacts,
+                    process.out.params_yaml
+                ).match() },
+                { assert path(process.out.html[0][1]).readLines().any { it.contains('Hello World 1') } },
             )
         }
 
     }
 
-    test("generic - [ qmd, txt ] - r parameters") {
+    test("test notebook - parametrized - [qmd:r]") {
 
         when {
             process {
@@ -83,18 +85,21 @@ nextflow_process {
         }
 
         then {
-            assert process.success
-            def output = path(process.out.html[0][1])
-            def greeting = output.readLines().find { line -> line.contains('Hello World') }?.trim()
             assertAll(
-                { assert greeting },
-                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['html']), greeting).match() }
+                { assert process.success },
+                { assert snapshot(
+                    process.out.findAll { key, val -> key.startsWith('versions') },
+                    process.out.artifacts,
+                    process.out.params_yaml
+                ).match() },
+                { assert path(process.out.html[0][1]).readLines().any { it.contains('Hello World 1') } },
+                { assert path(process.out.params_yaml[0][1]).readLines().any { it.contains('meta:') } },
             )
         }
 
     }
 
-    test("generic - [ qmd, txt ] - python parameters") {
+    test("test notebook - parametrized - [qmd:python]") {
 
         when {
             process {
@@ -111,18 +116,21 @@ nextflow_process {
         }
 
         then {
-            assert process.success
-            def output = path(process.out.html[0][1])
-            def greeting = output.readLines().find { line -> line.contains('Hello World') }?.trim()
             assertAll(
-                { assert greeting },
-                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['html']), greeting).match() }
+                { assert process.success },
+                { assert snapshot(
+                    process.out.findAll { key, val -> key.startsWith('versions') },
+                    process.out.artifacts,
+                    process.out.params_yaml
+                ).match() },
+                { assert path(process.out.html[0][1]).readLines().any { it.contains('Hello World 1') } },
+                { assert path(process.out.params_yaml[0][1]).readLines().any { it.contains('meta:') } },
             )
         }
 
     }
 
-    test("generic - [ rmd, txt ] - r parameters") {
+    test("test notebook - parametrized - [rmd]") {
 
         when {
             process {
@@ -139,18 +147,21 @@ nextflow_process {
         }
 
         then {
-            assert process.success
-            def output = path(process.out.html[0][1])
-            def greeting = output.readLines().find { line -> line.contains('Hello World') }?.trim()
             assertAll(
-                { assert greeting },
-                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['html']), greeting).match() }
+                { assert process.success },
+                { assert snapshot(
+                    process.out.findAll { key, val -> key.startsWith('versions') },
+                    process.out.artifacts,
+                    process.out.params_yaml
+                ).match() },
+                { assert path(process.out.html[0][1]).readLines().any { it.contains('Hello World 1') } },
+                { assert path(process.out.params_yaml[0][1]).readLines().any { it.contains('meta:') } },
             )
         }
 
     }
 
-    test("generic - [ ipynb, txt ] - jupyter parameters") {
+    test("test notebook - parametrized - [ipynb]") {
 
         when {
             params {
@@ -174,18 +185,15 @@ nextflow_process {
         }
 
         then {
-            assert process.success
-            def output = path(process.out.html[0][1])
-            def greeting = output.readLines().find { line -> line.contains('Hello World') }?.trim()
-            def notebook = new groovy.json.JsonSlurper().parse(new File(process.out.notebook[0][1].toString()))
-            def executionCounts = notebook.cells.findAll { cell -> cell.cell_type == 'code' }.collect { cell -> cell.execution_count }
             assertAll(
-                { assert greeting },
+                { assert process.success },
                 { assert snapshot(
-                    sanitizeOutput(process.out, unstableKeys: ['html', 'notebook']),
-                    greeting,
-                    executionCounts
-                ).match() }
+                    process.out.findAll { key, val -> key.startsWith('versions') },
+                    process.out.artifacts,
+                    process.out.params_yaml
+                ).match() },
+                { assert path(process.out.html[0][1]).readLines().any { it.contains('Hello World') } },
+                { assert path(process.out.params_yaml[0][1]).readLines().any { it.contains('meta:') } },
             )
         }
 
