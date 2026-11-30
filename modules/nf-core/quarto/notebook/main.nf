@@ -16,23 +16,23 @@ process QUARTO_NOTEBOOK {
     label 'process_low'
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/87/871b6b57493beb206e167a7cca185c849f0123262f080081587eff002f6e73ba/data'
-        : 'community.wave.seqera.io/library/anndata_ipykernel_jupyter_matplotlib-base_pruned:42a89a823d1d3e9d'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/28/28717ccd9ce22dbfc219f3db088d5a1fc2ca1f575b5c65621218596dcdbaac95/data'
+        : 'community.wave.seqera.io/library/jupyter_matplotlib_papermill_quarto_r-rmarkdown:6d15193ce3dfc665'}"
 
     input:
     tuple val(meta), path(notebook)
-    val(parameters)
+    val parameters
     path input_files
     path extensions
 
     output:
-    tuple val(meta), path("*.html")                                                            , emit: html
-    tuple val(meta), path(notebook)                                                            , emit: notebook
-    tuple val(meta), path("params.yml")                                                        , emit: params_yaml
-    tuple val(meta), path("${notebook_parameters.artifact_dir}/*")                             , emit: artifacts  , optional: true
-    tuple val(meta), path("_extensions")                                                       , emit: extensions , optional: true
-    path "versions.yml"                                                                        , emit: versions          , topic: versions
-    tuple val("${task.process}"), val('quarto'), eval('quarto -v')                             , emit: versions_quarto   , topic: versions
+    tuple val(meta), path("*.html"), emit: html
+    tuple val(meta), path(notebook), emit: notebook
+    tuple val(meta), path("params.yml"), emit: params_yaml
+    tuple val(meta), path("${notebook_parameters.artifact_dir}/*"), emit: artifacts, optional: true
+    tuple val(meta), path("_extensions"), emit: extensions, optional: true
+    path "versions.yml", emit: versions, topic: versions
+    tuple val("${task.process}"), val('quarto'), eval('quarto -v'), emit: versions_quarto, topic: versions
     tuple val("${task.process}"), val('papermill'), eval('papermill --version | cut -f1 -d" "'), emit: versions_papermill, topic: versions
 
     when:
@@ -67,19 +67,19 @@ process QUARTO_NOTEBOOK {
     export XDG_CACHE_HOME="./.xdg_cache_home"
     export XDG_DATA_HOME="./.xdg_data_home"
 
-    # Keep Quarto session directories out of project discovery when using task-local scratch.
     if [ "\${TMPDIR:-}" = . ]; then
         mkdir -p .quarto-tmp
         export TMPDIR="\$PWD/.quarto-tmp" TMP="\$PWD/.quarto-tmp"
     fi
 
-    # Wave pixi images ship CA certificates in the environment prefix rather than /etc/ssl/certs
+    # Wave environments keep CA certificates in the environment prefix.
     if [ -z "\${SYSTEM_CERTIFICATE_PATH:-}" ]; then
-        if [ -n "\${CONDA_PREFIX:-}" ] && [ -f "\${CONDA_PREFIX}/ssl/cacert.pem" ]; then
-            export SYSTEM_CERTIFICATE_PATH="\${CONDA_PREFIX}/ssl/cacert.pem"
-        elif [ -f /opt/wave/.pixi/envs/default/ssl/cacert.pem ]; then
-            export SYSTEM_CERTIFICATE_PATH=/opt/wave/.pixi/envs/default/ssl/cacert.pem
-        fi
+        for cert in "\${CONDA_PREFIX:-}/ssl/cacert.pem" /opt/wave/.pixi/envs/default/ssl/cacert.pem; do
+            if [ -r "\$cert" ]; then
+                export SYSTEM_CERTIFICATE_PATH="\$cert"
+                break
+            fi
+        done
     fi
 
     # Without a _quarto.yml here, Quarto searches parent directories for a project and can
@@ -102,10 +102,10 @@ process QUARTO_NOTEBOOK {
 
     # Render notebook
     quarto render \\
-        ${notebook} \\
+        "${notebook}" \\
         ${args} \\
         --execute-params params.yml \\
-        --output ${prefix}.html
+        --output "${prefix}.html"
 
     # Check that notebook package versions is exported
     if [ ! -f versions.csv ]; then
