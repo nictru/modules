@@ -164,3 +164,27 @@ authors:
   - "@fasterius"
 maintainers:
   - "@fasterius"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/anndata_ipykernel_jupyter_matplotlib-base_pruned:42a89a823d1d3e9d
+      build_id: bd-42a89a823d1d3e9d_1
+      scan_id: sc-5af9b6df8aa90266_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/anndata_ipykernel_jupyter_matplotlib-base_pruned:6da6b00bd59b9be8
+      build_id: bd-6da6b00bd59b9be8_1
+      scan_id: sc-5b189214ecc5ec90_1
+  singularity:
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/anndata_ipykernel_jupyter_matplotlib-base_pruned:1c0bf0f1032edd41
+      build_id: bd-1c0bf0f1032edd41_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/f4/f4bbf0f8396755df1ad20c61ce8564baed7834fbe8d279db1a437a379e959150/data
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/anndata_ipykernel_jupyter_matplotlib-base_pruned:cabf5fc2b626d7bc
+      build_id: bd-cabf5fc2b626d7bc_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/87/871b6b57493beb206e167a7cca185c849f0123262f080081587eff002f6e73ba/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/quarto/notebook/.conda-lock/linux_amd64-bd-42a89a823d1d3e9d_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/quarto/notebook/.conda-lock/linux_arm64-bd-6da6b00bd59b9be8_1.txt

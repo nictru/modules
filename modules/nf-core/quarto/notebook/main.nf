@@ -16,8 +16,8 @@ process QUARTO_NOTEBOOK {
     label 'process_low'
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/28/28717ccd9ce22dbfc219f3db088d5a1fc2ca1f575b5c65621218596dcdbaac95/data'
-        : 'community.wave.seqera.io/library/jupyter_matplotlib_papermill_quarto_r-rmarkdown:6d15193ce3dfc665'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/87/871b6b57493beb206e167a7cca185c849f0123262f080081587eff002f6e73ba/data'
+        : 'community.wave.seqera.io/library/anndata_ipykernel_jupyter_matplotlib-base_pruned:42a89a823d1d3e9d'}"
 
     input:
     tuple val(meta), path(notebook)
@@ -66,6 +66,21 @@ process QUARTO_NOTEBOOK {
     # Set environment variables needed for Quarto rendering
     export XDG_CACHE_HOME="./.xdg_cache_home"
     export XDG_DATA_HOME="./.xdg_data_home"
+
+    # Keep Quarto session directories out of project discovery when using task-local scratch.
+    if [ "\${TMPDIR:-}" = . ]; then
+        mkdir -p .quarto-tmp
+        export TMPDIR="\$PWD/.quarto-tmp" TMP="\$PWD/.quarto-tmp"
+    fi
+
+    # Wave pixi images ship CA certificates in the environment prefix rather than /etc/ssl/certs
+    if [ -z "\${SYSTEM_CERTIFICATE_PATH:-}" ]; then
+        if [ -n "\${CONDA_PREFIX:-}" ] && [ -f "\${CONDA_PREFIX}/ssl/cacert.pem" ]; then
+            export SYSTEM_CERTIFICATE_PATH="\${CONDA_PREFIX}/ssl/cacert.pem"
+        elif [ -f /opt/wave/.pixi/envs/default/ssl/cacert.pem ]; then
+            export SYSTEM_CERTIFICATE_PATH=/opt/wave/.pixi/envs/default/ssl/cacert.pem
+        fi
+    fi
 
     # Without a _quarto.yml here, Quarto searches parent directories for a project and can
     # pick one outside the task (https://github.com/quarto-dev/quarto-cli/issues/14980)
