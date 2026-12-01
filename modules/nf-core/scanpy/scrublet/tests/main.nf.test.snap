@@ -135,5 +135,50 @@
             "nf-test": "0.9.4",
             "nextflow": "26.04.0"
         }
+    },
+    "homo sapiens - h5ad - empty batch column": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_scrublet.h5ad"
+                    ]
+                ],
+                "predictions": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_scrublet.parquet"
+                    ]
+                ],
+                "scores": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_scrublet.scores.parquet"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,bd8fd3fd8ea4fdd62e82749a9c30969f"
+                ]
+            },
+            1000,
+            [
+                "doublet_parents",
+                "doublet_scores_sim",
+                "parameters",
+                "threshold"
+            ]
+        ],
+        "timestamp": "2026-12-01T22:10:44.907324422",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
     }
 }

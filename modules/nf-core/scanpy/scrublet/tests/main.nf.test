@@ -28,19 +28,22 @@ nextflow_process {
             assert process.success
             def predictions = path(process.out.predictions[0][1]).parquet
             def calls = predictions.rowCount
-            def predictionRows = predictions.rows
+            def predictionRows = predictions.rowMaps
             def scoreTable = path(process.out.scores[0][1]).parquet
-            def scoreRows = scoreTable.rows
+            def scoreRows = scoreTable.rowMaps
             def adata = anndata(process.out.h5ad[0][1])
             def singletIds = adata.obs.index.values.toList().toSet()
             def batchKeys = new io.jhdf.HdfFile(new File(process.out.h5ad[0][1].toString())).withCloseable { h5ad ->
                 h5ad.getByPath('/uns/scrublet/batches').children.keySet().toList().sort()
             }
             assertAll(
-                { assert predictionRows.collect { row -> row[0] }.toSet().size() == calls },
-                { assert scoreRows.collect { row -> row[0] } == predictionRows.collect { row -> row[0] } },
-                { assert predictionRows.findAll { row -> !row[1] }.collect { row -> row[0] } == adata.obs.index.values },
-                { assert scoreRows.findAll { row -> row[0] in singletIds }.collect { row -> row[1] } == adata.obs.get('doublet_score').data.toList() },
+                { assert predictions.compressionCodecs == ['SNAPPY'] && scoreTable.compressionCodecs == ['SNAPPY'] },
+                { assert predictions.schemaDetails.fields.collect { field -> [field.name, field.physicalType] } == [['__index__', 'BINARY'], ['test_scrublet', 'BOOLEAN']] },
+                { assert scoreTable.schemaDetails.fields.collect { field -> [field.name, field.physicalType] } == [['__index__', 'BINARY'], ['scrublet_score', 'DOUBLE']] },
+                { assert predictionRows.collect { row -> row.__index__ }.toSet().size() == calls },
+                { assert scoreRows.collect { row -> row.__index__ } == predictionRows.collect { row -> row.__index__ } },
+                { assert predictionRows.findAll { row -> !row.test_scrublet }.collect { row -> row.__index__ } == adata.obs.index.values },
+                { assert scoreRows.findAll { row -> row.__index__ in singletIds }.collect { row -> row.scrublet_score } == adata.obs.get('doublet_score').data.toList() },
                 { assert 'predicted_doublet' in adata.obs.colnames && adata.n_obs > 0 && adata.n_obs <= calls },
                 { assert adata.obs.get('predicted_doublet').data.every { call -> call == false || call.toString().equalsIgnoreCase('false') } },
                 { assert snapshot(
@@ -73,16 +76,19 @@ nextflow_process {
             assert process.success
             def predictions = path(process.out.predictions[0][1]).parquet
             def calls = predictions.rowCount
-            def predictionRows = predictions.rows
+            def predictionRows = predictions.rowMaps
             def scoreTable = path(process.out.scores[0][1]).parquet
-            def scoreRows = scoreTable.rows
+            def scoreRows = scoreTable.rowMaps
             def adata = anndata(process.out.h5ad[0][1])
             def singletIds = adata.obs.index.values.toList().toSet()
             assertAll(
-                { assert predictionRows.collect { row -> row[0] }.toSet().size() == calls },
-                { assert scoreRows.collect { row -> row[0] } == predictionRows.collect { row -> row[0] } },
-                { assert predictionRows.findAll { row -> !row[1] }.collect { row -> row[0] } == adata.obs.index.values },
-                { assert scoreRows.findAll { row -> row[0] in singletIds }.collect { row -> row[1] } == adata.obs.get('doublet_score').data.toList() },
+                { assert predictions.compressionCodecs == ['SNAPPY'] && scoreTable.compressionCodecs == ['SNAPPY'] },
+                { assert predictions.schemaDetails.fields.collect { field -> [field.name, field.physicalType] } == [['__index__', 'BINARY'], ['test_scrublet', 'BOOLEAN']] },
+                { assert scoreTable.schemaDetails.fields.collect { field -> [field.name, field.physicalType] } == [['__index__', 'BINARY'], ['scrublet_score', 'DOUBLE']] },
+                { assert predictionRows.collect { row -> row.__index__ }.toSet().size() == calls },
+                { assert scoreRows.collect { row -> row.__index__ } == predictionRows.collect { row -> row.__index__ } },
+                { assert predictionRows.findAll { row -> !row.test_scrublet }.collect { row -> row.__index__ } == adata.obs.index.values },
+                { assert scoreRows.findAll { row -> row.__index__ in singletIds }.collect { row -> row.scrublet_score } == adata.obs.get('doublet_score').data.toList() },
                 { assert 'predicted_doublet' in adata.obs.colnames && adata.n_obs > 0 && adata.n_obs <= calls },
                 { assert adata.obs.get('predicted_doublet').data.every { call -> call == false || call.toString().equalsIgnoreCase('false') } },
                 { assert snapshot(
@@ -95,6 +101,43 @@ nextflow_process {
         }
     }
 
+
+    test("homo sapiens - h5ad - empty batch column") {
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                        [ id: 'test' ],
+                        file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/pbmc1k.h5ad', checkIfExists: true)
+                    ]
+                )
+                input[1] = ''
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def predictions = path(process.out.predictions[0][1]).parquet
+            def predictionRows = predictions.rowMaps
+            def scoreRows = path(process.out.scores[0][1]).parquet.rowMaps
+            def adata = anndata(process.out.h5ad[0][1])
+            def scrubletKeys = new io.jhdf.HdfFile(new File(process.out.h5ad[0][1].toString())).withCloseable { h5ad ->
+                h5ad.getByPath('/uns/scrublet').children.keySet().toList().sort()
+            }
+            assertAll(
+                { assert !scrubletKeys.contains('batches') },
+                { assert scoreRows.collect { row -> row.__index__ } == predictionRows.collect { row -> row.__index__ } },
+                { assert predictionRows.findAll { row -> !row.test_scrublet }.collect { row -> row.__index__ } == adata.obs.index.values },
+                { assert snapshot(
+                    sanitizeOutput(process.out, unstableKeys: ['h5ad', 'predictions', 'scores']),
+                    predictions.rowCount,
+                    scrubletKeys
+                ).match() }
+            )
+        }
+    }
 
     test("homo sapiens - h5ad - invalid batch column") {
 
