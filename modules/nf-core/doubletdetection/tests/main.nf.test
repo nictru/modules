@@ -24,17 +24,20 @@ nextflow_process {
             assert process.success
             def predictions = path(process.out.predictions[0][1]).parquet
             def calls = predictions.rowCount
-            def predictionRows = predictions.rows
+            def predictionRows = predictions.rowMaps
             def scoreTable = path(process.out.scores[0][1]).parquet
-            def scoreRows = scoreTable.rows
+            def scoreRows = scoreTable.rowMaps
             def adata = anndata(process.out.h5ad[0][1])
             def normaliseScore = { value -> value == null || Double.isNaN(value.doubleValue()) ? null : value.doubleValue() }
             assertAll(
-                { assert predictionRows.collect { row -> row[0] }.toSet().size() == calls },
-                { assert scoreRows.collect { row -> row[0] } == adata.obs.index.values },
-                { assert predictionRows.collect { row -> row[0] } == adata.obs.index.values },
-                { assert predictionRows.collect { row -> row[1].toString() } == adata.obs.get('doublet').data.collect { value -> value.toString().toLowerCase() } },
-                { assert scoreRows.collect { row -> normaliseScore(row[1]) } == adata.obs.get('doublet_score').data.collect(normaliseScore) },
+                { assert predictions.compressionCodecs == ['SNAPPY'] && scoreTable.compressionCodecs == ['SNAPPY'] },
+                { assert predictions.schemaDetails.fields.collect { field -> [field.name, field.physicalType] } == [['__index__', 'BINARY'], ['test', 'BOOLEAN']] },
+                { assert scoreTable.schemaDetails.fields.collect { field -> [field.name, field.physicalType] } == [['__index__', 'BINARY'], ['doubletdetection_score', 'DOUBLE']] },
+                { assert predictionRows.collect { row -> row.__index__ }.toSet().size() == calls },
+                { assert scoreRows.collect { row -> row.__index__ } == adata.obs.index.values },
+                { assert predictionRows.collect { row -> row.__index__ } == adata.obs.index.values },
+                { assert predictionRows.collect { row -> row.test.toString() } == adata.obs.get('doublet').data.collect { value -> value.toString().toLowerCase() } },
+                { assert scoreRows.collect { row -> normaliseScore(row.doubletdetection_score) } == adata.obs.get('doublet_score').data.collect(normaliseScore) },
                 { assert snapshot(
                     sanitizeOutput(process.out, unstableKeys: ['h5ad', 'predictions', 'scores']),
                     predictions.schema.collectEntries { field, type -> [(field): type.simpleName] },
