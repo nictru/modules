@@ -3,44 +3,118 @@ nextflow_process {
     name "Test Process SCANPY_FILTER"
     script "../main.nf"
     process "SCANPY_FILTER"
+    config "./nextflow.config"
 
     tag "modules"
     tag "modules_nfcore"
     tag "scanpy"
     tag "scanpy/filter"
 
-    // params.modules_testdata_base_path is null outside the process string, so use the same env var and default as tests/config/nf-test.config
+    // nf-test setup cannot read the process params. Use the same base as tests/config/nf-test.config.
     def modules_testdata_base_path = System.getenv('NXF_MODULES_TESTDATA_BASE') ?: 'https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/'
 
-    test("Should emit zarr output for zarr input - stub") {
-
-        options '-stub'
+    test("homo sapiens - h5ad - threshold filtering") {
 
         when {
             process {
                 """
-                input[0] = [ [ id: 'test_zarr' ], file('test.zarr') ]
-                input[1] = 0
-                input[2] = 0
-                input[3] = 0
-                input[4] = 0
-                input[5] = 100
+                input[0] = [[id: 'test'], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679756_filtered_matrix.h5ad', checkIfExists: true)]
+                input[1] = 20
+                input[2] = 20
+                input[3] = 50
+                input[4] = 50
+                input[5] = 50
                 input[6] = 'index'
+                input[7] = []
                 """
             }
         }
 
         then {
+            assert process.success
+            def qc = new io.jhdf.HdfFile(path(process.out.anndata[0][1])).withCloseable { h5ad ->
+                def shape = h5ad.getChild('X').getAttribute('shape').data.toList()
+                def columns = h5ad.getChild('obs').children.keySet()
+                [shape: shape, columns: columns]
+            }
             assertAll(
-            { assert process.success },
-            { assert process.out.anndata },
-            { assert file(process.out.anndata[0][1]).name == "test_zarr_filtered.zarr" }
+                { assert qc.shape.every { dimension -> dimension > 0 } },
+                { assert qc.columns.containsAll(['pct_counts_mt', 'pct_counts_ribo', 'pct_counts_hb']) },
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['anndata']), qc.shape).match() },
             )
         }
-
     }
 
-    test("Should run with zarr input") {
+    test("homo sapiens - [ h5ad, txt ] - MAD filtering and QC histograms") {
+
+        when {
+            params {
+                module_args = '--plot --log1p-total-counts-nmads 3'
+            }
+            process {
+                """
+                input[0] = [[id: 'test'], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679756_filtered_matrix.h5ad', checkIfExists: true)]
+                input[1] = 0
+                input[2] = 0
+                input[3] = 0
+                input[4] = 0
+                input[5] = 100
+                input[6] = 'symbols'
+                input[7] = channel.of('POMP').collectFile(name: 'mitochondrial-genes.txt', newLine: true)
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def qc = new io.jhdf.HdfFile(path(process.out.anndata[0][1])).withCloseable { h5ad ->
+                def shape = h5ad.getChild('X').getAttribute('shape').data.toList()
+                def geneIndex = h5ad.getChild('var').getChild('_index')
+                def genes = geneIndex instanceof io.jhdf.api.Group ? geneIndex.getChild('values').data : geneIndex.data
+                def mitoFlags = h5ad.getDatasetByPath('var/mt').data
+                def mitochondrial = (0..<genes.size()).findAll { i -> mitoFlags[i] == 'TRUE' }.collect { i -> genes[i] }
+                [shape: shape, mitochondrial: mitochondrial]
+            }
+            def plot = path(process.out.plots[0])
+            def multiqc = new groovy.json.JsonSlurper().parse(path(process.out.multiqc_files[0]).toFile())
+            assertAll(
+                { assert qc.mitochondrial == ['POMP'] },
+                { assert 0 < qc.shape[0] && qc.shape[0] < 12940 },
+                { assert javax.imageio.ImageIO.read(plot.toFile()).width > 0 },
+                { assert multiqc.data.contains(plot.toFile().bytes.encodeBase64().toString()) },
+                { assert snapshot(
+                    sanitizeOutput(process.out, unstableKeys: ['anndata', 'plots', 'multiqc_files']),
+                    qc.shape, qc.mitochondrial,
+                    [id: multiqc.id, plot_type: multiqc.plot_type, section_name: multiqc.section_name],
+                ).match() },
+            )
+        }
+    }
+
+    test("homo sapiens - h5ad - missing gene symbol column") {
+
+        when {
+            process {
+                """
+                input[0] = [[id: 'test'], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679756_filtered_matrix.h5ad', checkIfExists: true)]
+                input[1] = 20
+                input[2] = 20
+                input[3] = 50
+                input[4] = 50
+                input[5] = 50
+                input[6] = 'missing'
+                input[7] = []
+                """
+            }
+        }
+
+        then {
+            assert process.failed
+            assert process.errorReport.contains("Gene symbol column 'missing' is absent from adata.var")
+        }
+    }
+
+    test("homo sapiens - zarr - threshold filtering") {
 
         def zarr
         setup {
@@ -50,152 +124,84 @@ nextflow_process {
         when {
             process {
                 """
-                input[0] = [ [ id: 'test_zarr' ], file('${zarr}') ]
+                input[0] = [[id: 'test'], file('${zarr}', checkIfExists: true)]
                 input[1] = 0
                 input[2] = 0
                 input[3] = 0
                 input[4] = 0
                 input[5] = 100
                 input[6] = 'index'
+                input[7] = []
                 """
             }
         }
 
         then {
+            assert process.success
+            def output = path(process.out.anndata[0][1])
+            def matrix = new groovy.json.JsonSlurper().parse(output.resolve('X/.zarray').toFile())
             assertAll(
-            { assert process.success },
-            { assert process.out.anndata },
-            { assert file(process.out.anndata[0][1]).name == "test_zarr_filtered.zarr" },
-            { assert file(process.out.anndata[0][1] + "/X/.zarray").exists() }
+                { assert matrix.shape.every { dimension -> dimension > 0 } },
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['anndata']), matrix.shape).match() },
             )
         }
-
     }
 
-    test("Should run without failures") {
+    test("homo sapiens - zarr - stub") {
+
+        options "-stub"
 
         when {
             process {
                 """
-                input[0] = Channel.of([
-                        [ id: 'test' ],
-                        file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679756_filtered_matrix.h5ad', checkIfExists: true)
-                    ]
-                )
+                input[0] = [[id: 'test'], file('test.zarr')]
+                input[1] = 0
+                input[2] = 0
+                input[3] = 0
+                input[4] = 0
+                input[5] = 100
+                input[6] = 'index'
+                input[7] = []
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() },
+            )
+        }
+    }
+
+    test("homo sapiens - h5ad - QC histograms - stub") {
+
+        options "-stub"
+
+        when {
+            params {
+                module_args = '--plot'
+            }
+            process {
+                """
+                input[0] = [[id: 'test'], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679756_filtered_matrix.h5ad', checkIfExists: true)]
                 input[1] = 20
                 input[2] = 20
                 input[3] = 50
                 input[4] = 50
                 input[5] = 50
                 input[6] = 'index'
+                input[7] = []
                 """
             }
         }
 
         then {
+            assert process.success
             assertAll(
-            { assert process.success },
-            { assert snapshot(
-                    process.out,
-                    path(process.out.versions[0]).yaml,
-                ).match() }
+                { assert snapshot(sanitizeOutput(process.out)).match() },
             )
         }
-
-    }
-
-    test("Should run with a different symbol column") {
-
-        when {
-            process {
-                """
-                input[0] = Channel.of([
-                        [ id: 'test' ],
-                        file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679756_filtered_matrix.h5ad', checkIfExists: true)
-                    ]
-                )
-                input[1] = 20
-                input[2] = 20
-                input[3] = 50
-                input[4] = 50
-                input[5] = 50
-                input[6] = 'symbols'
-                """
-            }
-        }
-
-        then {
-            assertAll(
-            { assert process.success },
-            { assert snapshot(
-                    process.out,
-                    path(process.out.versions[0]).yaml,
-                ).match() }
-            )
-        }
-
-    }
-
-    test("Should fail with a non-existent symbol column") {
-
-        when {
-            process {
-                """
-                input[0] = Channel.of([
-                        [ id: 'test' ],
-                        file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679756_filtered_matrix.h5ad', checkIfExists: true)
-                    ]
-                )
-                input[1] = 20
-                input[2] = 20
-                input[3] = 50
-                input[4] = 50
-                input[5] = 50
-                input[6] = 'non_existent_column'
-                """
-            }
-        }
-
-        then {
-            assertAll(
-            { assert process.failed }
-            )
-        }
-
-    }
-
-    test("Should run without failures - stub") {
-
-        options '-stub'
-
-        when {
-            process {
-                """
-                input[0] = Channel.of([
-                        [ id: 'test' ],
-                        file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679756_filtered_matrix.h5ad', checkIfExists: true)
-                    ]
-                )
-                input[1] = 20
-                input[2] = 20
-                input[3] = 50
-                input[4] = 50
-                input[5] = 50
-                input[6] = 'index'
-                """
-            }
-        }
-
-        then {
-            assertAll(
-            { assert process.success },
-            { assert snapshot(
-                    process.out,
-                    path(process.out.versions[0]).yaml,
-                ).match() }
-            )
-        }
-
     }
 
 }

@@ -1,57 +1,7 @@
 {
-    "Should run with a different symbol column": {
+    "homo sapiens - h5ad - QC histograms - stub": {
         "content": [
             {
-                "0": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test_filtered.h5ad:md5,5e4f50b4961a1d67a1091056868f34a0"
-                    ]
-                ],
-                "1": [
-                    "versions.yml:md5,ec563c0ab47a2c5035c8c1c85b9ae747"
-                ],
-                "anndata": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test_filtered.h5ad:md5,5e4f50b4961a1d67a1091056868f34a0"
-                    ]
-                ],
-                "versions": [
-                    "versions.yml:md5,ec563c0ab47a2c5035c8c1c85b9ae747"
-                ]
-            },
-            {
-                "SCANPY_FILTER": {
-                    "python": "3.14.5",
-                    "scanpy": "1.11.4"
-                }
-            }
-        ],
-        "timestamp": "2026-05-27T17:53:35.665579",
-        "meta": {
-            "nf-test": "0.9.5",
-            "nextflow": "26.04.1"
-        }
-    },
-    "Should run without failures - stub": {
-        "content": [
-            {
-                "0": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test_filtered.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "1": [
-                    "versions.yml:md5,c46264bf776aef9ae27fcff871c8f97e"
-                ],
                 "anndata": [
                     [
                         {
@@ -60,60 +10,349 @@
                         "test_filtered.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
+                "multiqc_files": [
+                    "test_filtered_qc_histograms_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                "plots": [
+                    "test_filtered_qc_histograms.png:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
                 "versions": [
-                    "versions.yml:md5,c46264bf776aef9ae27fcff871c8f97e"
+                    "versions.yml:md5,1519424240297dc6e84d9749fdfb7e50"
                 ]
-            },
-            {
-                "SCANPY_FILTER": {
-                    "python": "3.14.5",
-                    "scanpy": "1.11.4"
-                }
             }
         ],
-        "timestamp": "2026-05-27T17:53:55.584953",
+        "timestamp": "2026-12-01T22:10:47.766667451",
         "meta": {
-            "nf-test": "0.9.5",
-            "nextflow": "26.04.1"
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.0"
         }
     },
-    "Should run without failures": {
+    "homo sapiens - [ h5ad, txt ] - MAD filtering and QC histograms": {
         "content": [
             {
-                "0": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test_filtered.h5ad:md5,5e4f50b4961a1d67a1091056868f34a0"
-                    ]
-                ],
-                "1": [
-                    "versions.yml:md5,ec563c0ab47a2c5035c8c1c85b9ae747"
-                ],
                 "anndata": [
                     [
                         {
                             "id": "test"
                         },
-                        "test_filtered.h5ad:md5,5e4f50b4961a1d67a1091056868f34a0"
+                        "test_filtered.h5ad"
                     ]
                 ],
+                "multiqc_files": [
+                    "test_filtered_qc_histograms_mqc.json"
+                ],
+                "plots": [
+                    "test_filtered_qc_histograms.png"
+                ],
                 "versions": [
-                    "versions.yml:md5,ec563c0ab47a2c5035c8c1c85b9ae747"
+                    "versions.yml:md5,89c8a1cc22e17705af790cc009e447d1"
                 ]
             },
+            [
+                11690,
+                9887
+            ],
+            [
+                "POMP"
+            ],
             {
-                "SCANPY_FILTER": {
-                    "python": "3.14.5",
-                    "scanpy": "1.11.4"
-                }
+                "id": "test_filtered_qc_histograms",
+                "plot_type": "image",
+                "section_name": "test"
             }
         ],
-        "timestamp": "2026-05-27T17:53:24.108261",
+        "timestamp": "2026-12-01T22:09:24.898532268",
         "meta": {
-            "nf-test": "0.9.5",
-            "nextflow": "26.04.1"
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.0"
+        }
+    },
+    "homo sapiens - zarr - threshold filtering": {
+        "content": [
+            {
+                "anndata": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        [
+                            ".zattrs",
+                            ".zgroup",
+                            ".zmetadata",
+                            [
+                                ".zarray",
+                                ".zattrs",
+                                "0.0"
+                            ],
+                            [
+                                ".zattrs",
+                                ".zgroup"
+                            ],
+                            [
+                                ".zattrs",
+                                ".zgroup",
+                                [
+                                    ".zattrs",
+                                    ".zgroup",
+                                    [
+                                        ".zarray",
+                                        ".zattrs"
+                                    ],
+                                    [
+                                        ".zarray",
+                                        ".zattrs",
+                                        "0"
+                                    ]
+                                ],
+                                [
+                                    ".zarray",
+                                    ".zattrs",
+                                    "0"
+                                ],
+                                [
+                                    ".zarray",
+                                    ".zattrs",
+                                    "0"
+                                ],
+                                [
+                                    ".zarray",
+                                    ".zattrs"
+                                ],
+                                [
+                                    ".zarray",
+                                    ".zattrs"
+                                ],
+                                [
+                                    ".zarray",
+                                    ".zattrs"
+                                ],
+                                [
+                                    ".zarray",
+                                    ".zattrs",
+                                    "0"
+                                ],
+                                [
+                                    ".zarray",
+                                    ".zattrs",
+                                    "0"
+                                ],
+                                [
+                                    ".zarray",
+                                    ".zattrs",
+                                    "0"
+                                ],
+                                [
+                                    ".zarray",
+                                    ".zattrs"
+                                ],
+                                [
+                                    ".zarray",
+                                    ".zattrs",
+                                    "0"
+                                ],
+                                [
+                                    ".zarray",
+                                    ".zattrs"
+                                ],
+                                [
+                                    ".zarray",
+                                    ".zattrs"
+                                ],
+                                [
+                                    ".zarray",
+                                    ".zattrs",
+                                    "0"
+                                ],
+                                [
+                                    ".zarray",
+                                    ".zattrs"
+                                ],
+                                [
+                                    ".zarray",
+                                    ".zattrs"
+                                ],
+                                [
+                                    ".zarray",
+                                    ".zattrs"
+                                ]
+                            ],
+                            [
+                                ".zattrs",
+                                ".zgroup"
+                            ],
+                            [
+                                ".zattrs",
+                                ".zgroup"
+                            ],
+                            [
+                                ".zarray",
+                                ".zattrs"
+                            ],
+                            [
+                                ".zattrs",
+                                ".zgroup"
+                            ],
+                            [
+                                ".zattrs",
+                                ".zgroup",
+                                [
+                                    ".zattrs",
+                                    ".zgroup",
+                                    [
+                                        ".zarray",
+                                        ".zattrs"
+                                    ],
+                                    [
+                                        ".zarray",
+                                        ".zattrs",
+                                        "0"
+                                    ]
+                                ],
+                                [
+                                    ".zarray",
+                                    ".zattrs"
+                                ],
+                                [
+                                    ".zarray",
+                                    ".zattrs",
+                                    "0"
+                                ],
+                                [
+                                    ".zarray",
+                                    ".zattrs",
+                                    "0"
+                                ],
+                                [
+                                    ".zarray",
+                                    ".zattrs",
+                                    "0"
+                                ],
+                                [
+                                    ".zarray",
+                                    ".zattrs"
+                                ],
+                                [
+                                    ".zarray",
+                                    ".zattrs",
+                                    "0"
+                                ],
+                                [
+                                    ".zarray",
+                                    ".zattrs",
+                                    "0"
+                                ],
+                                [
+                                    ".zarray",
+                                    ".zattrs",
+                                    "0"
+                                ],
+                                [
+                                    ".zarray",
+                                    ".zattrs",
+                                    "0"
+                                ],
+                                [
+                                    ".zarray",
+                                    ".zattrs"
+                                ],
+                                [
+                                    ".zarray",
+                                    ".zattrs",
+                                    "0"
+                                ]
+                            ],
+                            [
+                                ".zattrs",
+                                ".zgroup"
+                            ],
+                            [
+                                ".zattrs",
+                                ".zgroup"
+                            ]
+                        ]
+                    ]
+                ],
+                "multiqc_files": [
+                    
+                ],
+                "plots": [
+                    
+                ],
+                "versions": [
+                    "versions.yml:md5,89c8a1cc22e17705af790cc009e447d1"
+                ]
+            },
+            [
+                6,
+                5
+            ]
+        ],
+        "timestamp": "2026-12-01T22:10:25.525782147",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.0"
+        }
+    },
+    "homo sapiens - h5ad - threshold filtering": {
+        "content": [
+            {
+                "anndata": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_filtered.h5ad"
+                    ]
+                ],
+                "multiqc_files": [
+                    
+                ],
+                "plots": [
+                    
+                ],
+                "versions": [
+                    "versions.yml:md5,89c8a1cc22e17705af790cc009e447d1"
+                ]
+            },
+            [
+                5719,
+                992
+            ]
+        ],
+        "timestamp": "2026-12-01T22:08:37.189332813",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.0"
+        }
+    },
+    "homo sapiens - zarr - stub": {
+        "content": [
+            {
+                "anndata": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        [
+                            
+                        ]
+                    ]
+                ],
+                "multiqc_files": [
+                    
+                ],
+                "plots": [
+                    
+                ],
+                "versions": [
+                    "versions.yml:md5,1519424240297dc6e84d9749fdfb7e50"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-01T22:10:36.297908234",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.0"
         }
     }
 }
