@@ -29,11 +29,13 @@ nextflow_process {
             assert process.success
             def predictions = path(process.out.predictions[0][1]).parquet
             def calls = predictions.rowCount
-            def predictionRows = predictions.rows
+            def predictionRows = predictions.rowMaps
             def adata = anndata(process.out.h5ad[0][1])
             assertAll(
-                { assert predictionRows.collect { row -> row[0] }.toSet().size() == calls },
-                { assert predictionRows.findAll { row -> !row[1] }.collect { row -> row[0] } == adata.obs.index.values },
+                { assert predictions.schemaDetails.fields.find { field -> field.name == 'test' }.physicalType == 'BOOLEAN' },
+                { assert predictions.compressionCodecs == ['SNAPPY'] },
+                { assert predictionRows.collect { row -> row['__index__'] }.toSet().size() == calls },
+                { assert predictionRows.findAll { row -> !row.test }.collect { row -> row['__index__'] } == adata.obs.index.values },
                 { assert adata.n_obs > 0 && adata.n_obs <= calls },
                 { assert snapshot(
                     sanitizeOutput(process.out, unstableKeys: ['h5ad', 'predictions']),
