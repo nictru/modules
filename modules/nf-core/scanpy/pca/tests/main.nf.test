@@ -3,39 +3,79 @@ nextflow_process {
     name "Test Process SCANPY_PCA"
     script "../main.nf"
     process "SCANPY_PCA"
+    config "./nextflow.config"
 
     tag "modules"
     tag "modules_nfcore"
     tag "scanpy"
     tag "scanpy/pca"
 
-    // params.modules_testdata_base_path is null outside the process string, so use the same env var and default as tests/config/nf-test.config
+    // nf-test setup cannot access Nextflow params.
     def modules_testdata_base_path = System.getenv('NXF_MODULES_TESTDATA_BASE') ?: 'https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/'
 
-    test("Should emit zarr output for zarr input - stub") {
-
-        options '-stub'
+    test("homo sapiens - h5ad - pickle") {
 
         when {
             process {
                 """
-                input[0] = [ [ id: 'test_zarr' ], file('test.zarr') ]
-                input[1] = "X_pca"
+                input[0] = [
+                    [ id: 'pbmc' ],
+                    file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/combined_filtered_matrix.h5ad', checkIfExists: true)
+                ]
+                input[1] = 'X_pca'
                 """
             }
         }
 
         then {
+            assert process.success
+            def metadata = new io.jhdf.HdfFile(new File(process.out.anndata[0][1]).toPath()).withCloseable { h5ad ->
+                [pca: h5ad.getByPath('/obsm/X_pca').dimensions.toList(), layers: h5ad.getByPath('/layers').children.keySet().sort()]
+            }
+            assert metadata.pca.size() == 2
+            assert 'pca_log1p' !in metadata.layers
+            assert new File(process.out.obsm[0][1].toString()).name == 'X_pbmc_pca.pkl'
             assertAll(
-            { assert process.success },
-            { assert process.out.anndata },
-            { assert file(process.out.anndata[0][1]).name == "test_zarr_pca.zarr" }
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['anndata', 'obsm']), metadata, new File(process.out.obsm[0][1]).length() > 0).match() }
             )
         }
-
     }
 
-    test("Should run with zarr input") {
+    test("homo sapiens - h5ad - log normalisation and parquet") {
+
+        when {
+            params {
+                module_args = '--log-normalize --parquet'
+            }
+            process {
+                """
+                input[0] = [
+                    [ id: 'pbmc' ],
+                    file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/combined_filtered_matrix.h5ad', checkIfExists: true)
+                ]
+                input[1] = 'X_pca'
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def metadata = new io.jhdf.HdfFile(new File(process.out.anndata[0][1]).toPath()).withCloseable { h5ad ->
+                [pca: h5ad.getByPath('/obsm/X_pca').dimensions.toList(), layers: h5ad.getByPath('/layers').children.keySet().sort()]
+            }
+            def embedding = new File(process.out.obsm[0][1].toString())
+            assert metadata.pca.size() == 2
+            assert 'pca_log1p' in metadata.layers
+            assert embedding.name == 'X_pbmc_pca.parquet'
+            def magic = embedding.withInputStream { stream -> new String(stream.readNBytes(4), 'US-ASCII') }
+            assert magic == 'PAR1'
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['anndata', 'obsm']), metadata, magic).match() }
+            )
+        }
+    }
+
+    test("homo sapiens - zarr - pickle") {
 
         def zarr
         setup {
@@ -45,77 +85,48 @@ nextflow_process {
         when {
             process {
                 """
-                input[0] = [ [ id: 'test_zarr' ], file('${zarr}') ]
-                input[1] = "X_pca"
+                input[0] = [ [ id: 'pbmc' ], file('${zarr}') ]
+                input[1] = 'X_pca'
                 """
             }
         }
 
         then {
+            assert process.success
+            def output_zarr = process.out.anndata[0][1]
+            assert new File(output_zarr.toString()).name == 'pbmc_pca.zarr'
+            def pca = new groovy.json.JsonSlurper().parse(new File(output_zarr.toString(), "obsm/X_pca/.zarray"))
+            assert pca.shape.size() == 2
+            assert new File(process.out.obsm[0][1].toString()).name == 'X_pbmc_pca.pkl'
             assertAll(
-            { assert process.success },
-            { assert process.out.anndata },
-            { assert file(process.out.anndata[0][1]).name == "test_zarr_pca.zarr" },
-            { assert file(process.out.anndata[0][1] + "/obsm/X_pca/.zarray").exists() },
-            { assert file(process.out.obsm[0][1]).name == "X_test_zarr_pca.pkl" }
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['anndata', 'obsm']), pca.shape).match() }
             )
         }
-
     }
 
-    test("Should run without failures") {
+    test("homo sapiens - zarr - parquet - stub") {
+
+        options "-stub"
 
         when {
+            params {
+                module_args = '--parquet'
+            }
             process {
                 """
-                input[0] = Channel.of([
-                        [ id: 'test' ],
-                        file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/combined_filtered_matrix.h5ad', checkIfExists: true)
-                    ]
-                )
-                input[1] = "X_pca"
+                input[0] = [ [ id: 'pbmc' ], file('test.zarr') ]
+                input[1] = 'X_pca'
                 """
             }
         }
 
         then {
+            assert process.success
+            assert new File(process.out.anndata[0][1].toString()).name == 'pbmc_pca.zarr'
+            assert new File(process.out.obsm[0][1].toString()).name == 'X_pbmc_pca.parquet'
             assertAll(
-            { assert process.success },
-            { assert process.out.anndata },
-            { assert file(process.out.anndata[0][1]).name == "test_pca.h5ad" },
-            { assert process.out.obsm },
-            { assert file(process.out.obsm[0][1]).name == "X_test_pca.pkl" },
-            { assert process.out.versions },
-            { assert "X_pca" in anndata(process.out.anndata[0][1]).obsm }
+                { assert snapshot(sanitizeOutput(process.out)).match() }
             )
         }
-
     }
-
-    test("Should run without failures - stub") {
-
-        options '-stub'
-
-        when {
-            process {
-                """
-                input[0] = Channel.of([
-                        [ id: 'test' ],
-                        file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/combined_filtered_matrix.h5ad', checkIfExists: true)
-                    ]
-                )
-                input[1] = "X_pca"
-                """
-            }
-        }
-
-        then {
-            assertAll(
-            { assert process.success },
-            { assert snapshot(process.out).match() }
-            )
-        }
-
-    }
-
 }

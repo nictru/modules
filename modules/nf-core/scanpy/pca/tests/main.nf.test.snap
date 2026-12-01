@@ -1,51 +1,256 @@
 {
-    "Should run without failures - stub": {
+    "homo sapiens - h5ad - pickle": {
         "content": [
             {
-                "0": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test_pca.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "1": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "X_test_pca.pkl:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "2": [
-                    "versions.yml:md5,ccbbd1f4931640f7bee21ff05dc637f2"
-                ],
                 "anndata": [
                     [
                         {
-                            "id": "test"
+                            "id": "pbmc"
                         },
-                        "test_pca.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "pbmc_pca.h5ad"
                     ]
                 ],
                 "obsm": [
                     [
                         {
-                            "id": "test"
+                            "id": "pbmc"
                         },
-                        "X_test_pca.pkl:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "X_pbmc_pca.pkl"
                     ]
                 ],
                 "versions": [
-                    "versions.yml:md5,ccbbd1f4931640f7bee21ff05dc637f2"
+                    "versions.yml:md5,efdc0d86ca3cb18fa8d8624fe9c38c02"
+                ]
+            },
+            {
+                "pca": [
+                    38234,
+                    50
+                ],
+                "layers": [
+                    
+                ]
+            },
+            true
+        ],
+        "timestamp": "2026-12-01T22:08:46.834168149",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
+    },
+    "homo sapiens - h5ad - log normalisation and parquet": {
+        "content": [
+            {
+                "anndata": [
+                    [
+                        {
+                            "id": "pbmc"
+                        },
+                        "pbmc_pca.h5ad"
+                    ]
+                ],
+                "obsm": [
+                    [
+                        {
+                            "id": "pbmc"
+                        },
+                        "X_pbmc_pca.parquet"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,efdc0d86ca3cb18fa8d8624fe9c38c02"
+                ]
+            },
+            {
+                "pca": [
+                    38234,
+                    50
+                ],
+                "layers": [
+                    "pca_log1p"
+                ]
+            },
+            "PAR1"
+        ],
+        "timestamp": "2026-12-01T22:09:20.779704226",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
+    },
+    "homo sapiens - zarr - pickle": {
+        "content": [
+            {
+                "anndata": [
+                    [
+                        {
+                            "id": "pbmc"
+                        },
+                        [
+                            ".zattrs",
+                            ".zgroup",
+                            ".zmetadata",
+                            [
+                                ".zarray",
+                                ".zattrs",
+                                "0.0"
+                            ],
+                            [
+                                ".zattrs",
+                                ".zgroup"
+                            ],
+                            [
+                                ".zattrs",
+                                ".zgroup",
+                                [
+                                    ".zattrs",
+                                    ".zgroup",
+                                    [
+                                        ".zarray",
+                                        ".zattrs"
+                                    ],
+                                    [
+                                        ".zarray",
+                                        ".zattrs",
+                                        "0"
+                                    ]
+                                ]
+                            ],
+                            [
+                                ".zattrs",
+                                ".zgroup",
+                                [
+                                    ".zarray",
+                                    ".zattrs",
+                                    "0.0"
+                                ]
+                            ],
+                            [
+                                ".zattrs",
+                                ".zgroup"
+                            ],
+                            [
+                                ".zarray",
+                                ".zattrs"
+                            ],
+                            [
+                                ".zattrs",
+                                ".zgroup",
+                                [
+                                    ".zattrs",
+                                    ".zgroup",
+                                    [
+                                        ".zattrs",
+                                        ".zgroup",
+                                        [
+                                            ".zarray",
+                                            ".zattrs"
+                                        ],
+                                        [
+                                            ".zarray",
+                                            ".zattrs",
+                                            "0"
+                                        ]
+                                    ],
+                                    [
+                                        ".zarray",
+                                        ".zattrs",
+                                        "0"
+                                    ],
+                                    [
+                                        ".zarray",
+                                        ".zattrs",
+                                        "0"
+                                    ]
+                                ]
+                            ],
+                            [
+                                ".zattrs",
+                                ".zgroup",
+                                [
+                                    ".zattrs",
+                                    ".zgroup",
+                                    [
+                                        ".zarray",
+                                        ".zattrs"
+                                    ],
+                                    [
+                                        ".zarray",
+                                        ".zattrs",
+                                        "0"
+                                    ]
+                                ]
+                            ],
+                            [
+                                ".zattrs",
+                                ".zgroup",
+                                [
+                                    ".zarray",
+                                    ".zattrs",
+                                    "0.0"
+                                ]
+                            ],
+                            [
+                                ".zattrs",
+                                ".zgroup"
+                            ]
+                        ]
+                    ]
+                ],
+                "obsm": [
+                    [
+                        {
+                            "id": "pbmc"
+                        },
+                        "X_pbmc_pca.pkl"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,efdc0d86ca3cb18fa8d8624fe9c38c02"
+                ]
+            },
+            [
+                6,
+                4
+            ]
+        ],
+        "timestamp": "2026-12-01T22:09:50.454746089",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
+    },
+    "homo sapiens - zarr - parquet - stub": {
+        "content": [
+            {
+                "anndata": [
+                    [
+                        {
+                            "id": "pbmc"
+                        },
+                        [
+                            
+                        ]
+                    ]
+                ],
+                "obsm": [
+                    [
+                        {
+                            "id": "pbmc"
+                        },
+                        "X_pbmc_pca.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,6771774047341f588bac0737b07700ab"
                 ]
             }
         ],
-        "timestamp": "2026-11-18T18:19:01.43584709",
+        "timestamp": "2026-12-01T22:10:06.202803548",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.0"
+            "nextflow": "26.04.0"
         }
     }
 }
