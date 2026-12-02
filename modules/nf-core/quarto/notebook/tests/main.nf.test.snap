@@ -1,7 +1,42 @@
 {
-    "test notebook - parametrized - [qmd:python]": {
+    "generic - qmd - python": {
         "content": [
             {
+                "artifacts": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "artifact.txt:md5,8ddd8be4b179a529afa5f2ffae4b9858"
+                    ]
+                ],
+                "extensions": [
+                    
+                ],
+                "html": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.html"
+                    ]
+                ],
+                "notebook": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "quarto_python.qmd:md5,43ad1cd66b9d053ab8ab5c4f5da9dbf2"
+                    ]
+                ],
+                "params_yaml": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "params.yml"
+                    ]
+                ],
                 "versions": [
                     "versions.yml:md5,68fd39542815eb5537cdb4b234e2d30d"
                 ],
@@ -20,27 +55,120 @@
                     ]
                 ]
             },
-            [
-                [
-                    {
-                        "id": "test"
-                    },
-                    "artifact.txt:md5,8ddd8be4b179a529afa5f2ffae4b9858"
+            {
+                "title": "<title>Test notebook (Python)</title>",
+                "greetings": [
+                    "Hello World 1",
+                    "Hello World 2",
+                    "Hello World 3",
+                    "Hello World 4",
+                    "Hello World 5",
+                    "Hello World 6",
+                    "Hello World 7",
+                    "Hello World 8",
+                    "Hello World 9",
+                    "Hello World 10"
                 ]
-            ],
-            [
-                [
-                    {
-                        "id": "test"
-                    },
-                    "params.yml:md5,4fd353560b2c3366515af2cc4d49957d"
-                ]
-            ]
+            },
+            {
+                "meta": {
+                    "id": "test"
+                },
+                "artifact_dir": "artifacts"
+            }
         ],
-        "timestamp": "2026-08-18T15:13:37.473159",
+        "timestamp": "2026-12-02T17:34:03.772071393",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.0"
+        }
+    },
+    "generic - [ rmd, txt ] - render with parameters": {
+        "content": [
+            {
+                "artifacts": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "artifact.txt:md5,b10a8db164e0754105b7a99be72e3fe5"
+                    ]
+                ],
+                "extensions": [
+                    
+                ],
+                "html": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.html"
+                    ]
+                ],
+                "notebook": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "rmarkdown_notebook.Rmd:md5,d9b094378b156ac15e8118e8b9fe5c01"
+                    ]
+                ],
+                "params_yaml": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "params.yml"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,ffbc211e9dcc1252c411bdd2f072b92e"
+                ],
+                "versions_papermill": [
+                    [
+                        "QUARTO_NOTEBOOK",
+                        "papermill",
+                        "2.6.0"
+                    ]
+                ],
+                "versions_quarto": [
+                    [
+                        "QUARTO_NOTEBOOK",
+                        "quarto",
+                        "1.7.31"
+                    ]
+                ]
+            },
+            {
+                "title": "<title>Test notebook</title>",
+                "greetings": [
+                    "Hello World 1",
+                    "Hello World 2",
+                    "Hello World 3",
+                    "Hello World 4",
+                    "Hello World 5",
+                    "Hello World 6",
+                    "Hello World 7",
+                    "Hello World 8",
+                    "Hello World 9",
+                    "Hello World 10",
+                    "Hello World 11",
+                    "Hello World 12"
+                ]
+            },
+            {
+                "meta": {
+                    "id": "test"
+                },
+                "artifact_dir": "artifacts",
+                "input_filename": "hello.txt",
+                "n_iter": 12
+            }
+        ],
+        "timestamp": "2026-12-02T17:35:48.911780597",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
         }
     },
     "generic - qmd - r": {
@@ -78,7 +206,7 @@
                         {
                             "id": "test notebook"
                         },
-                        "params.yml:md5,e42a8cf24a3cdfb73234d06c80a1f61f"
+                        "params.yml"
                     ]
                 ],
                 "versions": [
@@ -99,17 +227,72 @@
                     ]
                 ]
             },
-            "<h1>Print \u201cHello World\u201d <code>n</code> times</h1>"
+            {
+                "title": "<title>Test notebook (R)</title>",
+                "greetings": [
+                    "Hello World 1",
+                    "Hello World 2",
+                    "Hello World 3",
+                    "Hello World 4",
+                    "Hello World 5",
+                    "Hello World 6",
+                    "Hello World 7",
+                    "Hello World 8",
+                    "Hello World 9",
+                    "Hello World 10"
+                ]
+            },
+            {
+                "meta": {
+                    "id": "test notebook"
+                },
+                "artifact_dir": "artifacts"
+            }
         ],
-        "timestamp": "2026-11-30T16:03:34.131745224",
+        "timestamp": "2026-12-02T17:33:25.888959583",
         "meta": {
-            "nf-test": "0.9.4",
+            "nf-test": "0.9.5",
             "nextflow": "26.04.0"
         }
     },
-    "test notebook - parametrized - [rmd]": {
+    "generic - [ qmd, txt ] - r parameters": {
         "content": [
             {
+                "artifacts": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "artifact.txt:md5,b10a8db164e0754105b7a99be72e3fe5"
+                    ]
+                ],
+                "extensions": [
+                    
+                ],
+                "html": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.html"
+                    ]
+                ],
+                "notebook": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "quarto_r.qmd:md5,a6a7392a32a4a2f5637fd8245b936031"
+                    ]
+                ],
+                "params_yaml": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "params.yml"
+                    ]
+                ],
                 "versions": [
                     "versions.yml:md5,ffbc211e9dcc1252c411bdd2f072b92e"
                 ],
@@ -128,115 +311,36 @@
                     ]
                 ]
             },
-            [
-                [
-                    {
-                        "id": "test"
-                    },
-                    "artifact.txt:md5,b10a8db164e0754105b7a99be72e3fe5"
-                ]
-            ],
-            [
-                [
-                    {
-                        "id": "test"
-                    },
-                    "params.yml:md5,4fd353560b2c3366515af2cc4d49957d"
-                ]
-            ]
-        ],
-        "timestamp": "2026-08-18T15:13:53.297883",
-        "meta": {
-            "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
-        }
-    },
-    "test notebook - parametrized - [ipynb]": {
-        "content": [
             {
-                "versions": [
-                    "versions.yml:md5,68fd39542815eb5537cdb4b234e2d30d"
-                ],
-                "versions_papermill": [
-                    [
-                        "QUARTO_NOTEBOOK",
-                        "papermill",
-                        "2.6.0"
-                    ]
-                ],
-                "versions_quarto": [
-                    [
-                        "QUARTO_NOTEBOOK",
-                        "quarto",
-                        "1.7.31"
-                    ]
+                "title": "<title>Test notebook (R)</title>",
+                "greetings": [
+                    "Hello World 1",
+                    "Hello World 2",
+                    "Hello World 3",
+                    "Hello World 4",
+                    "Hello World 5",
+                    "Hello World 6",
+                    "Hello World 7",
+                    "Hello World 8",
+                    "Hello World 9",
+                    "Hello World 10",
+                    "Hello World 11",
+                    "Hello World 12"
                 ]
             },
-            [
-                [
-                    {
-                        "id": "test"
-                    },
-                    "artifact.txt:md5,8ddd8be4b179a529afa5f2ffae4b9858"
-                ]
-            ],
-            [
-                [
-                    {
-                        "id": "test"
-                    },
-                    "params.yml:md5,4fd353560b2c3366515af2cc4d49957d"
-                ]
-            ]
-        ],
-        "timestamp": "2026-08-18T15:14:10.605053",
-        "meta": {
-            "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
-        }
-    },
-    "test notebook - [qmd:python]": {
-        "content": [
             {
-                "versions": [
-                    "versions.yml:md5,68fd39542815eb5537cdb4b234e2d30d"
-                ],
-                "versions_papermill": [
-                    [
-                        "QUARTO_NOTEBOOK",
-                        "papermill",
-                        "2.6.0"
-                    ]
-                ],
-                "versions_quarto": [
-                    [
-                        "QUARTO_NOTEBOOK",
-                        "quarto",
-                        "1.7.31"
-                    ]
-                ]
-            },
-            [
-                [
-                    {
-                        "id": "test"
-                    },
-                    "artifact.txt:md5,8ddd8be4b179a529afa5f2ffae4b9858"
-                ]
-            ],
-            [
-                [
-                    {
-                        "id": "test"
-                    },
-                    "params.yml:md5,6d2ec3cf3e2f15958ab8ab440d651f8d"
-                ]
-            ]
+                "meta": {
+                    "id": "test"
+                },
+                "artifact_dir": "artifacts",
+                "input_filename": "hello.txt",
+                "n_iter": 12
+            }
         ],
-        "timestamp": "2026-08-18T15:12:45.306028",
+        "timestamp": "2026-12-02T17:34:38.71829281",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.0"
         }
     },
     "generic - qmd - r - stub": {
@@ -297,11 +401,46 @@
             "nextflow": "26.04.0"
         }
     },
-    "test notebook - parametrized - [qmd:r]": {
+    "generic - [ qmd, txt ] - python parameters": {
         "content": [
             {
+                "artifacts": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "artifact.txt:md5,8ddd8be4b179a529afa5f2ffae4b9858"
+                    ]
+                ],
+                "extensions": [
+                    
+                ],
+                "html": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.html"
+                    ]
+                ],
+                "notebook": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "quarto_python.qmd:md5,43ad1cd66b9d053ab8ab5c4f5da9dbf2"
+                    ]
+                ],
+                "params_yaml": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "params.yml"
+                    ]
+                ],
                 "versions": [
-                    "versions.yml:md5,ffbc211e9dcc1252c411bdd2f072b92e"
+                    "versions.yml:md5,68fd39542815eb5537cdb4b234e2d30d"
                 ],
                 "versions_papermill": [
                     [
@@ -318,27 +457,128 @@
                     ]
                 ]
             },
-            [
-                [
-                    {
-                        "id": "test"
-                    },
-                    "artifact.txt:md5,b10a8db164e0754105b7a99be72e3fe5"
+            {
+                "title": "<title>Test notebook (Python)</title>",
+                "greetings": [
+                    "Hello World 1",
+                    "Hello World 2",
+                    "Hello World 3",
+                    "Hello World 4",
+                    "Hello World 5",
+                    "Hello World 6",
+                    "Hello World 7",
+                    "Hello World 8",
+                    "Hello World 9",
+                    "Hello World 10",
+                    "Hello World 11",
+                    "Hello World 12"
                 ]
-            ],
-            [
-                [
-                    {
-                        "id": "test"
-                    },
-                    "params.yml:md5,4fd353560b2c3366515af2cc4d49957d"
-                ]
-            ]
+            },
+            {
+                "meta": {
+                    "id": "test"
+                },
+                "artifact_dir": "artifacts",
+                "input_filename": "hello.txt",
+                "n_iter": 12
+            }
         ],
-        "timestamp": "2026-08-18T15:13:18.571016",
+        "timestamp": "2026-12-02T17:35:15.029226378",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.0"
+        }
+    },
+    "generic - [ ipynb, txt ] - execute with parameters": {
+        "content": [
+            {
+                "artifacts": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "artifact.txt:md5,8ddd8be4b179a529afa5f2ffae4b9858"
+                    ]
+                ],
+                "extensions": [
+                    
+                ],
+                "html": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.html"
+                    ]
+                ],
+                "notebook": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "ipython_notebook.ipynb"
+                    ]
+                ],
+                "params_yaml": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "params.yml"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,68fd39542815eb5537cdb4b234e2d30d"
+                ],
+                "versions_papermill": [
+                    [
+                        "QUARTO_NOTEBOOK",
+                        "papermill",
+                        "2.6.0"
+                    ]
+                ],
+                "versions_quarto": [
+                    [
+                        "QUARTO_NOTEBOOK",
+                        "quarto",
+                        "1.7.31"
+                    ]
+                ]
+            },
+            {
+                "title": "<title>Running from nextflow</title>",
+                "greetings": [
+                    "Hello World 1",
+                    "Hello World 2",
+                    "Hello World 3",
+                    "Hello World 4",
+                    "Hello World 5",
+                    "Hello World 6",
+                    "Hello World 7",
+                    "Hello World 8",
+                    "Hello World 9",
+                    "Hello World 10",
+                    "Hello World 11",
+                    "Hello World 12"
+                ]
+            },
+            {
+                "meta": {
+                    "id": "test"
+                },
+                "artifact_dir": "artifacts",
+                "input_filename": "hello.txt",
+                "n_iter": 12
+            },
+            {
+                "name": "ipython_notebook.ipynb",
+                "executedCells": 9
+            }
+        ],
+        "timestamp": "2026-12-02T17:37:21.243294229",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
         }
     }
 }

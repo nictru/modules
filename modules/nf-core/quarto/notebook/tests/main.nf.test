@@ -10,6 +10,14 @@ nextflow_process {
     tag "quarto"
     tag "quarto/notebook"
 
+    def renderSummary = { html ->
+        def lines = path(html).readLines()
+        [
+            title: lines.find { line -> line.contains('<title>') }?.trim(),
+            greetings: lines.collectMany { line -> line.findAll(/Hello World \d+/) }
+        ]
+    }
+
     test("generic - qmd - r") {
 
         when {
@@ -28,17 +36,21 @@ nextflow_process {
 
         then {
             assert process.success
-            def output = path(process.out.html[0][1])
-            def greeting = output.readLines().find { line -> line.contains('Hello World') }?.trim()
+            def rendered = renderSummary(process.out.html[0][1])
+            def parameters = path(process.out.params_yaml[0][1]).yaml.subMap(['meta', 'artifact_dir', 'input_filename', 'n_iter'])
+            assert rendered.title && rendered.greetings
             assertAll(
-                { assert greeting },
-                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['html']), greeting).match() }
+                { assert snapshot(
+                    sanitizeOutput(process.out, unstableKeys: ['html', 'params_yaml']),
+                    rendered,
+                    parameters
+                ).match() }
             )
         }
 
     }
 
-    test("test notebook - [qmd:python]") {
+    test("generic - qmd - python") {
 
         when {
             process {
@@ -55,20 +67,22 @@ nextflow_process {
         }
 
         then {
+            assert process.success
+            def rendered = renderSummary(process.out.html[0][1])
+            def parameters = path(process.out.params_yaml[0][1]).yaml.subMap(['meta', 'artifact_dir', 'input_filename', 'n_iter'])
+            assert rendered.title && rendered.greetings
             assertAll(
-                { assert process.success },
                 { assert snapshot(
-                    process.out.findAll { key, val -> key.startsWith('versions') },
-                    process.out.artifacts,
-                    process.out.params_yaml
-                ).match() },
-                { assert path(process.out.html[0][1]).readLines().any { it.contains('Hello World 1') } },
+                    sanitizeOutput(process.out, unstableKeys: ['html', 'params_yaml']),
+                    rendered,
+                    parameters
+                ).match() }
             )
         }
 
     }
 
-    test("test notebook - parametrized - [qmd:r]") {
+    test("generic - [ qmd, txt ] - r parameters") {
 
         when {
             process {
@@ -85,21 +99,22 @@ nextflow_process {
         }
 
         then {
+            assert process.success
+            def rendered = renderSummary(process.out.html[0][1])
+            def parameters = path(process.out.params_yaml[0][1]).yaml.subMap(['meta', 'artifact_dir', 'input_filename', 'n_iter'])
+            assert rendered.title && rendered.greetings
             assertAll(
-                { assert process.success },
                 { assert snapshot(
-                    process.out.findAll { key, val -> key.startsWith('versions') },
-                    process.out.artifacts,
-                    process.out.params_yaml
-                ).match() },
-                { assert path(process.out.html[0][1]).readLines().any { it.contains('Hello World 1') } },
-                { assert path(process.out.params_yaml[0][1]).readLines().any { it.contains('meta:') } },
+                    sanitizeOutput(process.out, unstableKeys: ['html', 'params_yaml']),
+                    rendered,
+                    parameters
+                ).match() }
             )
         }
 
     }
 
-    test("test notebook - parametrized - [qmd:python]") {
+    test("generic - [ qmd, txt ] - python parameters") {
 
         when {
             process {
@@ -116,21 +131,22 @@ nextflow_process {
         }
 
         then {
+            assert process.success
+            def rendered = renderSummary(process.out.html[0][1])
+            def parameters = path(process.out.params_yaml[0][1]).yaml.subMap(['meta', 'artifact_dir', 'input_filename', 'n_iter'])
+            assert rendered.title && rendered.greetings
             assertAll(
-                { assert process.success },
                 { assert snapshot(
-                    process.out.findAll { key, val -> key.startsWith('versions') },
-                    process.out.artifacts,
-                    process.out.params_yaml
-                ).match() },
-                { assert path(process.out.html[0][1]).readLines().any { it.contains('Hello World 1') } },
-                { assert path(process.out.params_yaml[0][1]).readLines().any { it.contains('meta:') } },
+                    sanitizeOutput(process.out, unstableKeys: ['html', 'params_yaml']),
+                    rendered,
+                    parameters
+                ).match() }
             )
         }
 
     }
 
-    test("test notebook - parametrized - [rmd]") {
+    test("generic - [ rmd, txt ] - render with parameters") {
 
         when {
             process {
@@ -147,28 +163,26 @@ nextflow_process {
         }
 
         then {
+            assert process.success
+            def rendered = renderSummary(process.out.html[0][1])
+            def parameters = path(process.out.params_yaml[0][1]).yaml.subMap(['meta', 'artifact_dir', 'input_filename', 'n_iter'])
+            assert rendered.title && rendered.greetings
             assertAll(
-                { assert process.success },
                 { assert snapshot(
-                    process.out.findAll { key, val -> key.startsWith('versions') },
-                    process.out.artifacts,
-                    process.out.params_yaml
-                ).match() },
-                { assert path(process.out.html[0][1]).readLines().any { it.contains('Hello World 1') } },
-                { assert path(process.out.params_yaml[0][1]).readLines().any { it.contains('meta:') } },
+                    sanitizeOutput(process.out, unstableKeys: ['html', 'params_yaml']),
+                    rendered,
+                    parameters
+                ).match() }
             )
         }
 
     }
 
-    test("test notebook - parametrized - [ipynb]") {
+    test("generic - [ ipynb, txt ] - execute with parameters") {
 
         when {
             params {
-                // The Jupyter Notebook test need to explicitly execute the code
-                // in the notebook instead of just rendering the notebook to
-                // HTML (which is the default), in order to correctly output
-                // `versions.csv`.
+                // Execute the notebook so it writes versions.csv.
                 module_args = '--execute'
             }
             process {
@@ -185,15 +199,20 @@ nextflow_process {
         }
 
         then {
+            assert process.success
+            def rendered = renderSummary(process.out.html[0][1])
+            def parameters = path(process.out.params_yaml[0][1]).yaml.subMap(['meta', 'artifact_dir', 'input_filename', 'n_iter'])
+            def notebook = new File(process.out.notebook[0][1].toString())
+            def executedCells = new groovy.json.JsonSlurper().parse(notebook).cells
+                .count { cell -> cell.cell_type == 'code' && cell.execution_count != null }
+            assert rendered.title && rendered.greetings && executedCells > 0
             assertAll(
-                { assert process.success },
                 { assert snapshot(
-                    process.out.findAll { key, val -> key.startsWith('versions') },
-                    process.out.artifacts,
-                    process.out.params_yaml
-                ).match() },
-                { assert path(process.out.html[0][1]).readLines().any { it.contains('Hello World') } },
-                { assert path(process.out.params_yaml[0][1]).readLines().any { it.contains('meta:') } },
+                    sanitizeOutput(process.out, unstableKeys: ['html', 'params_yaml', 'notebook']),
+                    rendered,
+                    parameters,
+                    [name: notebook.name, executedCells: executedCells]
+                ).match() }
             )
         }
 
