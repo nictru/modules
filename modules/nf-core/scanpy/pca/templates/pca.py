@@ -39,7 +39,6 @@ key_added = "${key_added}"
 parser = argparse.ArgumentParser(allow_abbrev=False)
 parser.add_argument("--input-layer", default="X")
 parser.add_argument("--log-normalize", action="store_true")
-parser.add_argument("--parquet", action="store_true")
 options = parser.parse_args(shlex.split(json.loads(r""" ${arguments} """)))
 
 analysis_layer = None if options.input_layer == "X" else options.input_layer
@@ -71,12 +70,8 @@ else:
     raise ValueError(f"Unsupported AnnData output format: {output_suffix}")
 
 df = pd.DataFrame(adata.obsm[key_added], index=adata.obs_names)
-embedding_file = "${embedding_file}"
-if options.parquet:
-    df.columns = df.columns.astype(str)
-    df.reset_index(names="__index__").to_parquet(embedding_file, engine="pyarrow", index=False, compression="snappy")
-else:
-    df.to_pickle(embedding_file)
+df.columns = df.columns.astype(str)
+df.reset_index(names="__index__").to_parquet("X_${prefix}.parquet", engine="pyarrow", index=False, compression="snappy")
 
 versions = {
     "python": platform.python_version(),

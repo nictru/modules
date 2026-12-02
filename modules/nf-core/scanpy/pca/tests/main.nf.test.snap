@@ -1,5 +1,5 @@
 {
-    "homo sapiens - h5ad - pickle": {
+    "homo sapiens - h5ad - parquet": {
         "content": [
             {
                 "anndata": [
@@ -15,7 +15,7 @@
                         {
                             "id": "pbmc"
                         },
-                        "X_pbmc_pca.pkl"
+                        "X_pbmc_pca.parquet"
                     ]
                 ],
                 "versions": [
@@ -31,9 +31,9 @@
                     
                 ]
             },
-            true
+            "PAR1"
         ],
-        "timestamp": "2026-12-01T22:08:46.834168149",
+        "timestamp": "2026-12-02T07:21:15.787435257",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.0"
@@ -79,7 +79,7 @@
             "nextflow": "26.04.0"
         }
     },
-    "homo sapiens - zarr - pickle": {
+    "homo sapiens - zarr - parquet": {
         "content": [
             {
                 "anndata": [
@@ -203,7 +203,7 @@
                         {
                             "id": "pbmc"
                         },
-                        "X_pbmc_pca.pkl"
+                        "X_pbmc_pca.parquet"
                     ]
                 ],
                 "versions": [
@@ -213,9 +213,10 @@
             [
                 6,
                 4
-            ]
+            ],
+            "PAR1"
         ],
-        "timestamp": "2026-12-01T22:09:50.454746089",
+        "timestamp": "2026-12-02T07:22:15.695573078",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.0"

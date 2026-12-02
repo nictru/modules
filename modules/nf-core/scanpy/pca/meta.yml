@@ -57,12 +57,11 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. [ id:'test' ]
-      - ${embedding_file}:
+      - X_${prefix}.parquet:
           type: file
-          description: PCA coordinates in Pickle format or Parquet with --parquet
-          pattern: "X_*.{pkl,parquet}"
-          ontologies:
-            - edam: "http://edamontology.org/format_3553" # Pickle format
+          description: Parquet table of PCA coordinates with cell IDs in `__index__`
+          pattern: "X_*.parquet"
+          ontologies: []
   versions:
     - versions.yml:
         type: file

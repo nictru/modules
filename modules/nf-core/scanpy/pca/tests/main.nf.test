@@ -13,7 +13,7 @@ nextflow_process {
     // nf-test setup cannot access Nextflow params.
     def modules_testdata_base_path = System.getenv('NXF_MODULES_TESTDATA_BASE') ?: 'https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/'
 
-    test("homo sapiens - h5ad - pickle") {
+    test("homo sapiens - h5ad - parquet") {
 
         when {
             process {
@@ -34,9 +34,12 @@ nextflow_process {
             }
             assert metadata.pca.size() == 2
             assert 'pca_log1p' !in metadata.layers
-            assert new File(process.out.obsm[0][1].toString()).name == 'X_pbmc_pca.pkl'
+            def embedding = new File(process.out.obsm[0][1].toString())
+            assert embedding.name == 'X_pbmc_pca.parquet'
+            def magic = embedding.withInputStream { stream -> new String(stream.readNBytes(4), 'US-ASCII') }
+            assert magic == 'PAR1'
             assertAll(
-                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['anndata', 'obsm']), metadata, new File(process.out.obsm[0][1]).length() > 0).match() }
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['anndata', 'obsm']), metadata, magic).match() }
             )
         }
     }
@@ -45,7 +48,7 @@ nextflow_process {
 
         when {
             params {
-                module_args = '--log-normalize --parquet'
+                module_args = '--log-normalize'
             }
             process {
                 """
@@ -75,7 +78,7 @@ nextflow_process {
         }
     }
 
-    test("homo sapiens - zarr - pickle") {
+    test("homo sapiens - zarr - parquet") {
 
         def zarr
         setup {
@@ -97,9 +100,12 @@ nextflow_process {
             assert new File(output_zarr.toString()).name == 'pbmc_pca.zarr'
             def pca = new groovy.json.JsonSlurper().parse(new File(output_zarr.toString(), "obsm/X_pca/.zarray"))
             assert pca.shape.size() == 2
-            assert new File(process.out.obsm[0][1].toString()).name == 'X_pbmc_pca.pkl'
+            def embedding = new File(process.out.obsm[0][1].toString())
+            assert embedding.name == 'X_pbmc_pca.parquet'
+            def magic = embedding.withInputStream { stream -> new String(stream.readNBytes(4), 'US-ASCII') }
+            assert magic == 'PAR1'
             assertAll(
-                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['anndata', 'obsm']), pca.shape).match() }
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['anndata', 'obsm']), pca.shape, magic).match() }
             )
         }
     }
@@ -109,9 +115,6 @@ nextflow_process {
         options "-stub"
 
         when {
-            params {
-                module_args = '--parquet'
-            }
             process {
                 """
                 input[0] = [ [ id: 'pbmc' ], file('test.zarr') ]

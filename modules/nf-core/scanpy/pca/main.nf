@@ -16,7 +16,7 @@ process SCANPY_PCA {
 
     output:
     tuple val(meta), path("${output_file}"), emit: anndata
-    tuple val(meta), path("${embedding_file}"), emit: obsm
+    tuple val(meta), path("X_${prefix}.parquet"), emit: obsm
     path "versions.yml", emit: versions, topic: versions
 
     when:
@@ -26,14 +26,11 @@ process SCANPY_PCA {
     args = task.ext.args ?: ''
     arguments = groovy.json.JsonOutput.toJson(args)
     prefix = task.ext.prefix ?: "${meta.id}_pca"
-    embedding_file = args.tokenize().contains("--parquet") ? "X_${prefix}.parquet" : "X_${prefix}.pkl"
     output_file = anndata.name.endsWith(".zarr") ? "${prefix}.zarr" : "${prefix}.h5ad"
     template('pca.py')
 
     stub:
-    args = task.ext.args ?: ''
     prefix = task.ext.prefix ?: "${meta.id}_pca"
-    embedding_file = args.tokenize().contains("--parquet") ? "X_${prefix}.parquet" : "X_${prefix}.pkl"
     output_file = anndata.name.endsWith(".zarr") ? "${prefix}.zarr" : "${prefix}.h5ad"
     """
     if [[ "${output_file}" == *.zarr ]]; then
@@ -41,7 +38,7 @@ process SCANPY_PCA {
     else
         touch "${output_file}"
     fi
-    touch "${embedding_file}"
+    touch "X_${prefix}.parquet"
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
         python: \$(python -c 'import platform; print(platform.python_version())')
