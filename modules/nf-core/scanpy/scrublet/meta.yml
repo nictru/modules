@@ -23,15 +23,15 @@ input:
           e.g. [ id:'test' ]
     - h5ad:
         type: file
-        description: AnnData object in h5ad format
-        pattern: "*.{h5ad}"
+        description: AnnData object with counts in `adata.X` and unique cell IDs in `adata.obs_names`
+        pattern: "*.h5ad"
         ontologies:
           - edam: "http://edamontology.org/format_3590" # HDF5 format
   - batch_col:
       type: string
       description: |
-        Optional column name in adata.obs containing batch information
-        If provided and contains multiple batches, will be used as batch_key parameter
+        Optional column in `adata.obs` identifying batches. Scrublet runs separately
+        for each batch when the column contains more than one distinct value.
 
 output:
   h5ad:
@@ -42,7 +42,7 @@ output:
             e.g. [ id:'test' ]
       - "${prefix}.h5ad":
           type: file
-          description: AnnData object with doublets removed
+          description: AnnData object containing only singlets, with `predicted_doublet` and `doublet_score` in `adata.obs`
           pattern: "${prefix}.h5ad"
           ontologies:
             - edam: "http://edamontology.org/format_3590" # HDF5 format
@@ -54,7 +54,7 @@ output:
             e.g. [ id:'test' ]
       - "${prefix}.parquet":
           type: file
-          description: Boolean doublet predictions with unique cell IDs in a physical __index__ column
+          description: Boolean doublet calls for all input cells in the `${prefix}` column and cell IDs in `__index__`
           pattern: "${prefix}.parquet"
           ontologies: []
   scores:
@@ -65,7 +65,7 @@ output:
             e.g. [ id:'test' ]
       - "${prefix}.scores.parquet":
           type: file
-          description: Full-cell scrublet_score values with explicit __index__ cell identifiers
+          description: Doublet scores for all input cells in the `scrublet_score` column and cell IDs in `__index__`
           pattern: "*.scores.parquet"
           ontologies: []
   versions:
@@ -89,25 +89,25 @@ maintainers:
   - "@nictru"
 containers:
   docker:
-    linux/arm64:
-      name: community.wave.seqera.io/library/pyarrow_pynndescent_python_pyyaml_pruned:8deec9eceac0d7e4
-      build_id: bd-8deec9eceac0d7e4_1
-      scan_id: sc-0c7dfdfb278c8c3d_1
     linux/amd64:
-      name: community.wave.seqera.io/library/pyarrow_pynndescent_python_pyyaml_pruned:c3db4c55d39c6c42
-      build_id: bd-c3db4c55d39c6c42_1
-      scan_id: sc-36f7c838f859ca41_1
+      name: community.wave.seqera.io/library/anndata_pandas_pyarrow_pynndescent_pruned:c8666211e3c05eae
+      build_id: bd-c8666211e3c05eae_1
+      scan_id: sc-b76039870e925c4f_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/anndata_pandas_pyarrow_pynndescent_pruned:063a357530c0979f
+      build_id: bd-063a357530c0979f_1
+      scan_id: sc-dfd5781352f17353_1
   singularity:
-    linux/amd64:
-      name: oras://community.wave.seqera.io/library/pyarrow_pynndescent_python_pyyaml_pruned:0a61763ccc06bd65
-      build_id: bd-0a61763ccc06bd65_1
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/2f/2f553feb2c9ac1149defe1f6307fd8921872957e8b0f4b31751920d803da2471/data
     linux/arm64:
-      name: oras://community.wave.seqera.io/library/pyarrow_pynndescent_python_pyyaml_pruned:6004f0e31aad583c
-      build_id: bd-6004f0e31aad583c_1
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/4d/4dbef80fcffbe66c36735d47a9d39d57c4f2b77ae204d60947c2ca11e2972541/data
+      name: oras://community.wave.seqera.io/library/anndata_pandas_pyarrow_pynndescent_pruned:1155b413b4eaabc0
+      build_id: bd-1155b413b4eaabc0_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/45/45104407d3b21bed77aad8a03c0577c26378aff238606d647bd0bdfaab52c46f/data
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/anndata_pandas_pyarrow_pynndescent_pruned:f45695d36cbcdca5
+      build_id: bd-f45695d36cbcdca5_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/42/4205d478951d4792ba763678726d76f0e75552ce471e89d9ba8f149254157a4f/data
   conda:
     linux/amd64:
-      lock_file: modules/nf-core/scanpy/scrublet/.conda-lock/linux_amd64-bd-c3db4c55d39c6c42_1.txt
+      lock_file: modules/nf-core/scanpy/scrublet/.conda-lock/linux_amd64-bd-c8666211e3c05eae_1.txt
     linux/arm64:
-      lock_file: modules/nf-core/scanpy/scrublet/.conda-lock/linux_arm64-bd-8deec9eceac0d7e4_1.txt
+      lock_file: modules/nf-core/scanpy/scrublet/.conda-lock/linux_arm64-bd-063a357530c0979f_1.txt

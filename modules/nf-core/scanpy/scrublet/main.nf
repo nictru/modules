@@ -7,11 +7,11 @@ process SCANPY_SCRUBLET {
 
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/2f/2f553feb2c9ac1149defe1f6307fd8921872957e8b0f4b31751920d803da2471/data'
-        : 'community.wave.seqera.io/library/pyarrow_pynndescent_python_pyyaml_pruned:c3db4c55d39c6c42'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/42/4205d478951d4792ba763678726d76f0e75552ce471e89d9ba8f149254157a4f/data'
+        : 'community.wave.seqera.io/library/anndata_pandas_pyarrow_pynndescent_pruned:c8666211e3c05eae'}"
 
     input:
-    tuple val(meta), path(h5ad)
+    tuple val(meta), path(h5ad, stageAs: 'input/*')
     val batch_col
 
     output:
@@ -28,9 +28,6 @@ process SCANPY_SCRUBLET {
     if (prefix == '__index__') {
         error("Output prefix '__index__' is reserved for cell identifiers")
     }
-    if (h5ad.name == "${prefix}.h5ad") {
-        error("Input and output names are the same, set task.ext.prefix to a different name.")
-    }
     template('scrublet.py')
 
     stub:
@@ -38,15 +35,7 @@ process SCANPY_SCRUBLET {
     if (prefix == '__index__') {
         error("Output prefix '__index__' is reserved for cell identifiers")
     }
-    if (h5ad.name == "${prefix}.h5ad") {
-        error("Input and output names are the same, set task.ext.prefix to a different name.")
-    }
     """
-    # These are needed to prevent errors during import of scanpy
-    # when using singularity/apptainer
-    export MPLCONFIGDIR=./tmp/mpl
-    export NUMBA_CACHE_DIR=./tmp/numba
-
     touch "${prefix}.h5ad"
     touch "${prefix}.parquet"
     touch "${prefix}.scores.parquet"
@@ -54,8 +43,10 @@ process SCANPY_SCRUBLET {
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
         python: \$(python3 -c 'import platform; print(platform.python_version())')
-        scanpy: \$(python3 -c 'import scanpy; print(scanpy.__version__)')
-        pyarrow: \$(python3 -c 'import pyarrow; print(pyarrow.__version__)')
+        anndata: \$(python3 -c 'from importlib.metadata import version; print(version("anndata"))')
+        pandas: \$(python3 -c 'from importlib.metadata import version; print(version("pandas"))')
+        scanpy: \$(python3 -c 'from importlib.metadata import version; print(version("scanpy"))')
+        pyarrow: \$(python3 -c 'from importlib.metadata import version; print(version("pyarrow"))')
         pyyaml: \$(python3 -c 'from importlib.metadata import version; print(version("PyYAML"))')
         pynndescent: \$(python3 -c 'from importlib.metadata import version; print(version("pynndescent"))')
         scikit-image: \$(python3 -c 'from importlib.metadata import version; print(version("scikit-image"))')

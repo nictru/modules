@@ -27,13 +27,13 @@
                     ]
                 ],
                 "versions": [
-                    "versions.yml:md5,43d7fc4b0e1ba6d146360bc34bbec470"
+                    "versions.yml:md5,26db88e3720317302191475a276c6158"
                 ]
             }
         ],
-        "timestamp": "2026-11-30T14:50:54.513763999",
+        "timestamp": "2026-12-22T17:08:04.504263216",
         "meta": {
-            "nf-test": "0.9.4",
+            "nf-test": "0.9.5",
             "nextflow": "26.04.0"
         }
     },
@@ -65,7 +65,7 @@
                     ]
                 ],
                 "versions": [
-                    "versions.yml:md5,bd8fd3fd8ea4fdd62e82749a9c30969f"
+                    "versions.yml:md5,c0dbfa28ff5ca90c53b7c4499253f952"
                 ]
             },
             {
@@ -76,16 +76,11 @@
                 "__index__": "String",
                 "scrublet_score": "Double"
             },
-            1000,
-            [
-                "1",
-                "2",
-                "3"
-            ]
+            1000
         ],
-        "timestamp": "2026-11-30T15:20:18.279730105",
+        "timestamp": "2026-12-22T17:04:41.946112447",
         "meta": {
-            "nf-test": "0.9.4",
+            "nf-test": "0.9.5",
             "nextflow": "26.04.0"
         }
     },
@@ -117,7 +112,7 @@
                     ]
                 ],
                 "versions": [
-                    "versions.yml:md5,bd8fd3fd8ea4fdd62e82749a9c30969f"
+                    "versions.yml:md5,c0dbfa28ff5ca90c53b7c4499253f952"
                 ]
             },
             {
@@ -130,13 +125,13 @@
             },
             7373
         ],
-        "timestamp": "2026-11-30T15:21:35.942478122",
+        "timestamp": "2026-12-22T17:06:40.601692455",
         "meta": {
-            "nf-test": "0.9.4",
+            "nf-test": "0.9.5",
             "nextflow": "26.04.0"
         }
     },
-    "homo sapiens - h5ad - empty batch column": {
+    "homo sapiens - h5ad - empty batch column and output name matches input": {
         "content": [
             {
                 "h5ad": [
@@ -144,7 +139,7 @@
                         {
                             "id": "test"
                         },
-                        "test_scrublet.h5ad"
+                        "pbmc1k.h5ad"
                     ]
                 ],
                 "predictions": [
@@ -152,7 +147,7 @@
                         {
                             "id": "test"
                         },
-                        "test_scrublet.parquet"
+                        "pbmc1k.parquet"
                     ]
                 ],
                 "scores": [
@@ -160,22 +155,24 @@
                         {
                             "id": "test"
                         },
-                        "test_scrublet.scores.parquet"
+                        "pbmc1k.scores.parquet"
                     ]
                 ],
                 "versions": [
-                    "versions.yml:md5,bd8fd3fd8ea4fdd62e82749a9c30969f"
+                    "versions.yml:md5,c0dbfa28ff5ca90c53b7c4499253f952"
                 ]
             },
-            1000,
-            [
-                "doublet_parents",
-                "doublet_scores_sim",
-                "parameters",
-                "threshold"
-            ]
+            {
+                "__index__": "String",
+                "pbmc1k": "Boolean"
+            },
+            {
+                "__index__": "String",
+                "scrublet_score": "Double"
+            },
+            1000
         ],
-        "timestamp": "2026-12-01T22:10:44.907324422",
+        "timestamp": "2026-12-22T17:07:14.431163776",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.0"
