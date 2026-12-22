@@ -1,5 +1,5 @@
 name: "quarto_notebook"
-description: Render a Quarto notebook, including parametrization.
+description: Render a Quarto, R Markdown or Jupyter notebook as an HTML report.
 keywords:
   - quarto
   - notebook
@@ -16,7 +16,7 @@ tools:
         - "MIT"
       identifier: ""
   - papermill:
-      description: Parameterize, execute, and analyze notebooks
+      description: Parameterise, execute and analyse notebooks
       homepage: https://github.com/nteract/papermill
       documentation: http://papermill.readthedocs.io/en/latest/
       tool_dev_url: https://github.com/nteract/papermill
@@ -31,14 +31,16 @@ input:
           e.g. `[ id:'sample1', single_end:false ]`.
     - notebook:
         type: file
-        description: The Quarto notebook to be rendered.
-        pattern: "*.{qmd}"
+        description: |
+          The notebook must write package names and versions to `versions.csv`.
+          For Jupyter notebooks, set `task.ext.args` to `--execute` to run the cells.
+        pattern: "*.{qmd,Rmd,ipynb}"
         ontologies: []
   - parameters:
       type: map
       description: |
-        Groovy map with notebook parameters which will be passed to Quarto to
-        generate parametrized reports.
+        Parameters passed to Quarto via params.yml. These can override the
+        default meta, cpus and artifact_dir values.
   - input_files:
       type: file
       description: One or multiple files serving as input data for the notebook.
@@ -47,7 +49,7 @@ input:
   - extensions:
       type: file
       description: |
-        A quarto `_extensions` directory with custom template(s) to be
+        A Quarto `_extensions` directory with custom template(s) to be
         available for rendering.
       pattern: "*"
       ontologies: []
@@ -71,8 +73,10 @@ output:
             e.g. `[ id:'sample1', single_end:false ]`.
       - notebook:
           type: file
-          description: The Quarto notebook that was rendered. Allows user to continue working on the notebook.
-          pattern: "*.{qmd}"
+          description: |
+            The rendered notebook source. For Jupyter notebooks, `--execute`
+            writes the executed cells to a copy and leaves the input unchanged.
+          pattern: "*.{qmd,Rmd,ipynb}"
           ontologies: []
   params_yaml:
     - - meta:
@@ -93,7 +97,7 @@ output:
             e.g. `[ id:'sample1', single_end:false ]`.
       - ${notebook_parameters.artifact_dir}/*:
           type: file
-          description: Artifacts generated during report rendering.
+          description: Files generated in the notebook’s output directory during rendering.
           pattern: "*"
           ontologies: []
   extensions:
@@ -110,7 +114,7 @@ output:
   versions:
     - versions.yml:
         type: file
-        description: Optional YAML file containing software versions
+        description: Package versions supplied by the notebook via versions.csv
         pattern: "versions.yml"
         ontologies:
           - edam: http://edamontology.org/format_3750
@@ -138,7 +142,7 @@ topics:
   versions:
     - versions.yml:
         type: file
-        description: Optional YAML file containing software versions
+        description: Package versions supplied by the notebook via versions.csv
         pattern: "versions.yml"
         ontologies:
           - edam: http://edamontology.org/format_3750
@@ -164,3 +168,17 @@ authors:
   - "@fasterius"
 maintainers:
   - "@fasterius"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/jupyter_matplotlib_papermill_quarto_r-rmarkdown:6d15193ce3dfc665
+      build_id: bd-6d15193ce3dfc665_1
+      scan_id: sc-4d2bf0043afe78b4_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/jupyter_matplotlib_papermill_quarto_r-rmarkdown:594810c8fdc3353b
+      build_id: bd-594810c8fdc3353b_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/28/28717ccd9ce22dbfc219f3db088d5a1fc2ca1f575b5c65621218596dcdbaac95/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/quarto/notebook/.conda-lock/linux_amd64-bd-6d15193ce3dfc665_1.txt

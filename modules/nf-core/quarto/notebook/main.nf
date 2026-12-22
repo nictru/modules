@@ -100,7 +100,14 @@ process QUARTO_NOTEBOOK {
     export OMP_NUM_THREADS="${task.cpus}"
     export NUMBA_NUM_THREADS="${task.cpus}"
 
-    # Render notebook
+    # Quarto writes executed cells in place, so staged links must not point back to the source.
+    if [[ "${notebook}" == *.ipynb ]]; then
+        notebook_tmp=\$(mktemp -d .quarto-notebook.XXXXXXXX)
+        cat -- "${notebook}" > "\$notebook_tmp/source.ipynb"
+        mv -f -- "\$notebook_tmp/source.ipynb" "${notebook}"
+        rmdir "\$notebook_tmp"
+    fi
+
     quarto render \\
         "${notebook}" \\
         ${args} \\
